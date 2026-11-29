@@ -7394,3 +7394,9 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 .rm.rmz.dp .dpx-head p{margin-top:3px!important;font-size:11px!important;line-height:1.45!important}
 .rm.rmz.dp .dpx-hm{margin-top:7px!important}
 `; document.head.appendChild(st); })();
+
+/* ---------- 창 안 스크롤 바 : 전부 안 보이게 (스크롤은 그대로 돼요) ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+#winlayer *,#winlayer .win{scrollbar-width:none!important;-ms-overflow-style:none!important}
+#winlayer *::-webkit-scrollbar,#winlayer .win::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+`; document.head.appendChild(st); })();
