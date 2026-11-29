@@ -3303,6 +3303,8 @@ function openDopa(X) {
 .rm.rmz.dp-m .dpx-lh span,.rm.rmz.dp-n .dpx-lh span{background:var(--b2)}
 .rm.rmz.dp-m .dpx-steps::before,.rm.rmz.dp-n .dpx-steps::before{background:repeating-linear-gradient(180deg,var(--a1) 0 5px,transparent 5px 9px);opacity:.6}
 /* N : 어두운 버전 */
+.rm.rmz.dp-n .dz-x{background:#1C3631!important;color:var(--a1)!important;border:1.5px solid var(--ln)!important;box-shadow:0 0 0 1px rgba(134,217,184,.12),0 6px 14px -8px rgba(134,217,184,.4)!important}.rm.rmz.dp-n .dz-x:hover{background:#24443D!important}
+
 .rm.rmz.dp-n .dpx-fd,.rm.rmz.dp-n .dpx-head,.rm.rmz.dp-n .dpx-sc,.rm.rmz.dp-n .dpx-back,.rm.rmz.dp-n .dpx-node,.rm.rmz.dp-n .dpx-cp,.rm.rmz.dp-n .dpx-sl-first,.rm.rmz.dp-n .dpx-warn{background:#1C3631}
 .rm.rmz.dp-n .dpx-reel{background:#0C1B18}.rm.rmz.dp-n .dpx-sl-spin{background:#1C3631}
 .rm.rmz.dp-n .dpx-fd{box-shadow:0 0 0 1px rgba(134,217,184,.14),0 8px 18px -12px rgba(134,217,184,.45)}
