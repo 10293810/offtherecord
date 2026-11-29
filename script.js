@@ -2954,12 +2954,12 @@ function drawAgent(rec) {
     <span class="r">${m.bgm != null ? `<button data-song="${m.bgm}">♪ BGM</button>` : ''}${m.song != null ? `<button data-song="${m.song}">♪ CHARACTER SONG</button>` : ''}</span></div>
     <div class="mp-scroll">${body}</div></div>`;
 }
-// ARCH 상세(AGENT) 창 : syringe(퓨어.kr) 에이전트 창과 같은 실제 크기 560×596 (화면이 좁으면 남는 자리만큼만)
+// ARCH 상세(AGENT) 창 : 가로는 퓨어.kr 에이전트 창과 같은 560 (화면이 좁으면 남는 자리만큼만) · 세로는 목록 창과 같게
 const AGENT_W = 560, AGENT_H = 596;
 function agentLayout() {
   const L = charLayout(); if (!L) return null;
   const gap = L.det.x - L.list.x - L.list.w, lw = L.list.w;
-  const w = Math.min(AGENT_W / Z, deskW() - 24 - lw - gap), h = Math.min(AGENT_H / Z, L.list.h);
+  const w = Math.min(AGENT_W / Z, deskW() - 24 - lw - gap), h = L.list.h;   // 세로는 예전처럼 목록 창과 같은 높이
   const x = Math.max(12, Math.round((deskW() - lw - gap - w) / 2)) + lw + gap, y = Math.round(L.list.y + (L.list.h - h) / 2);
   return { x, y, w: Math.round(w), h: Math.round(h), abs: true, listX: x - gap - lw };
 }
