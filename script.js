@@ -969,7 +969,7 @@ Object.assign(P, {
 const GRID_APPS = APPS.concat(EXTRA_APPS, [{ id: 'notice', name: 'Notice', icon: 'bell', t: 'soft' }],
   (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 72);
 // D-DAY 바로 옆으로 : Profile · List · Linked · OOC · Dopamine · Prompt (나머지는 한 칸씩 뒤로)
-{ const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
+{ const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt', 'links'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
   mv.forEach(a => GRID_APPS.splice(GRID_APPS.indexOf(a), 1)); GRID_APPS.splice(GRID_APPS.findIndex(a => a.id === 'dday') + 1, 0, ...mv); }
 $('.apps').innerHTML = GRID_APPS.map((a, i) => appHTML(a, i)).join('');
 $('#launcher').innerHTML = `<h6>APPLICATIONS · ${GRID_APPS.length}</h6><div class="lgrid">${GRID_APPS.map((a, i) => appHTML(a, i)).join('')}</div>`;
@@ -7359,10 +7359,10 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
 
 /* ---------- LINKED : 처방전 띠 · 위 큰 배너 = 회색 → 민트 반반 그라데이션 (경계 없이 자연스럽게) ---------- */
 (() => { const R = document.documentElement.style;
-  R.setProperty('--lkg', 'linear-gradient(90deg,#E6E9ED 0%,#E2EAEC 16%,#D6EBE9 32%,#C3ECE5 48%,#AFEDE1 64%,#A0EDDE 80%,#95EAD9 100%)');
+  R.setProperty('--lkg', 'linear-gradient(90deg,#95EAD9 0%,#A0EDDE 20%,#AFEDE1 36%,#C3ECE5 52%,#D6EBE9 68%,#E2EAEC 84%,#E6E9ED 100%)');
   const st = document.createElement('style'); st.textContent = `
 .dz-cct{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),var(--lkg)!important}
-.dz-cct b{color:#3E9F8E!important;text-shadow:none!important}
-.dz-cct i{color:#fff!important}
-html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,html body #winlayer .dz-banner .ph:not(:has(img)){background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important;background-image:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important}
+.dz-cct b{color:#fff!important;text-shadow:0 1px 4px rgba(53,151,135,.35)!important}
+.dz-cct i{color:#3E9F8E!important;text-shadow:none!important}
+html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,html body #winlayer .dz-banner .ph:not(:has(img)){background:radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important;background-image:radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important}
 `; document.head.appendChild(st); })();
