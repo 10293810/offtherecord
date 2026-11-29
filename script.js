@@ -7356,3 +7356,13 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
   run(); [100, 600, 1500, 3500].forEach(t => setTimeout(run, t)); addEventListener('load', () => setTimeout(run, 100));
   new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeName === 'STYLE' || n.nodeName === 'LINK'))) requestAnimationFrame(run); }).observe(document.head, { childList: true });
 })();
+
+/* ---------- LINKED : 처방전 띠 · 위 큰 배너 = 회색 → 민트 반반 그라데이션 (경계 없이 자연스럽게) ---------- */
+(() => { const R = document.documentElement.style;
+  R.setProperty('--lkg', 'linear-gradient(90deg,#E6E9ED 0%,#E2EAEC 16%,#D6EBE9 32%,#C3ECE5 48%,#AFEDE1 64%,#A0EDDE 80%,#95EAD9 100%)');
+  const st = document.createElement('style'); st.textContent = `
+.dz-cct{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%),var(--lkg)!important}
+.dz-cct b{color:#3E9F8E!important;text-shadow:none!important}
+.dz-cct i{color:#fff!important}
+html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,html body #winlayer .dz-banner .ph:not(:has(img)){background:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important;background-image:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.35),transparent 60%),var(--lkg)!important}
+`; document.head.appendChild(st); })();
