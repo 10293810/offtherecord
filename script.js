@@ -6938,7 +6938,7 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
       if (!/rgb|#[0-9a-f]{3}/i.test(r.style.cssText)) continue;
       const st = r.style, props = []; for (let i = 0; i < st.length; i++) props.push(st[i]);
       let m = mine.get(r); if (!m) mine.set(r, m = {});
-      NOR5 = /wdim|cxdim/.test(r.selectorText); for (const pr of props) { const v = st.getPropertyValue(pr); if (m[pr] === v) continue; TX = pr === 'color' || pr === '-webkit-text-fill-color'; const t = remap(v); TX = false; if (t !== v) st.setProperty(pr, t, st.getPropertyPriority(pr)); m[pr] = st.getPropertyValue(pr); }
+      NOR5 = /wdim|cxdim/.test(r.selectorText); for (const pr of props) { const v = st.getPropertyValue(pr); if (m[pr] === v) continue; TX = pr === 'color' || pr === '-webkit-text-fill-color'; const sk = NOR5; if (/shadow|border|outline|filter/.test(pr)) NOR5 = true; const t = remap(v); TX = false; NOR5 = sk; if (t !== v) st.setProperty(pr, t, st.getPropertyPriority(pr)); m[pr] = st.getPropertyValue(pr); }
     } };
     for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} }
   };
@@ -7261,7 +7261,7 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
     const sv = el.getAttribute('style');
     if (sv && seen.get(el) !== sv && /rgb|#/i.test(sv) && !skip(el)) {
       const st = el.style;
-      for (let i = 0; i < st.length; i++) { const p = st[i]; if (p.startsWith('--')) continue; const v = st.getPropertyValue(p); if (!/rgb|#/i.test(v)) continue; const t = remap(v, p === 'color'); if (t !== v) st.setProperty(p, t, st.getPropertyPriority(p)); }
+      for (let i = 0; i < st.length; i++) { const p = st[i]; if (p.startsWith('--') || /shadow|border|outline|filter/.test(p)) continue; const v = st.getPropertyValue(p); if (!/rgb|#/i.test(v)) continue; const t = remap(v, p === 'color'); if (t !== v) st.setProperty(p, t, st.getPropertyPriority(p)); }
       seen.set(el, el.getAttribute('style'));
     }
     if (el instanceof SVGElement) for (const a of ['fill', 'stroke', 'stop-color']) { const v = el.getAttribute(a); if (v && /rgb|#/i.test(v) && el.dataset.r5 !== a + v) { const t = remap(v, false); if (t !== v) el.setAttribute(a, t); el.dataset.r5 = a + el.getAttribute(a); } }
