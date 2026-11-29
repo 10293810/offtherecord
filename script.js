@@ -7348,11 +7348,13 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
 
 /* ---------- 영어 글자 사이 띄움 없애기 (syringe 처럼 딱 붙게) : 모든 글씨의 넓은 자간을 0 으로 ---------- */
 (() => {
-  const wide = v => { const m = /^(-?[\d.]+)(em|px|rem)$/.exec(String(v).trim()); if (!m) return false; const n = +m[1]; return m[2] === 'px' ? n > .4 : n > .015; };
+  const T = '-0.025em';   // 거의 붙게 (공백이 안 보일 정도)
+  const wide = v => { v = String(v).trim(); if (v === T) return false; if (v === '0' || v === 'normal') return true; const m = /^(-?[\d.]+)(em|px|rem)$/.exec(v); if (!m) return false; const n = +m[1]; return m[2] === 'px' ? n > -.3 : n > -.02; };
   const seen = new WeakSet();
-  const walk = rs => { for (const r of rs) { if (r.cssRules && (r.type === 4 || r.type === 12)) { walk(r.cssRules); continue; } const st = r.style; if (!st) continue; const v = st.getPropertyValue('letter-spacing'); if (v && wide(v)) st.setProperty('letter-spacing', '0', st.getPropertyPriority('letter-spacing')); } };
+  const walk = rs => { for (const r of rs) { if (r.cssRules && (r.type === 4 || r.type === 12)) { walk(r.cssRules); continue; } const st = r.style; if (!st) continue; const v = st.getPropertyValue('letter-spacing'); if (v && wide(v)) st.setProperty('letter-spacing', T, st.getPropertyPriority('letter-spacing')); } };
   const run = () => { for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} }
-    document.querySelectorAll('[style*="letter-spacing"]').forEach(el => { if (wide(el.style.letterSpacing)) el.style.letterSpacing = '0'; }); };
+    document.querySelectorAll('[style*="letter-spacing"]').forEach(el => { if (wide(el.style.letterSpacing)) el.style.letterSpacing = T; }); };
+  const b0 = document.createElement('style'); b0.textContent = 'html body{letter-spacing:' + T + '}'; document.head.appendChild(b0);
   run(); [100, 600, 1500, 3500].forEach(t => setTimeout(run, t)); addEventListener('load', () => setTimeout(run, 100));
   new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeName === 'STYLE' || n.nodeName === 'LINK'))) requestAnimationFrame(run); }).observe(document.head, { childList: true });
 })();
