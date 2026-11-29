@@ -7225,3 +7225,10 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
 #desk .win.cxwin .rs-card .ov b{font:800 clamp(10px,10cqw,16px)/1.25 'IBM Plex Sans KR',sans-serif!important;letter-spacing:0!important;text-shadow:none!important;word-break:keep-all}
 #desk .win.cxwin .rs-card .ov i{font:500 10px/1.3 'DM Mono','IBM Plex Sans KR',monospace!important;letter-spacing:0!important}
 `; document.head.appendChild(st); })();
+
+/* ---------- 아이콘 창 제목 영어 : syringe 창처럼 글자 사이 띄움 없이 딱 붙게 (글씨체 · 크기 · 색은 그대로) ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+.dz-head b{letter-spacing:-.005em!important}
+.dz-head small{letter-spacing:.03em!important}
+.dz-chip{letter-spacing:.04em!important}
+`; document.head.appendChild(st); })();
