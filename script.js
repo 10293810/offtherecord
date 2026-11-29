@@ -7159,7 +7159,7 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
 })();
 
 /* 창이 떠 있을 땐 (뒤가 흐리게 가려져 있으니) 뒤 화면 움직임을 잠깐 멈추고, 겹친 흐림 두 장을 한 장으로 : 캐릭터 넘길 때 덜 버벅이게 · 보이는 건 그대로 */
-(() => { const st = document.createElement('style'); st.textContent = 'html.cxdim-on #wdim{backdrop-filter:none!important;-webkit-backdrop-filter:none!important} html.wdim-on #cxdim.on{backdrop-filter:blur(11.4px) saturate(1.15)!important;-webkit-backdrop-filter:blur(11.4px) saturate(1.15)!important} html.wdim-on #desk > :not(#winlayer), html.wdim-on #desk > :not(#winlayer) *, html.cxdim-on #desk > :not(#winlayer), html.cxdim-on #desk > :not(#winlayer) *{animation-play-state:paused!important}'; document.head.appendChild(st);
+(() => { const st = document.createElement('style'); st.textContent = 'html.cxdim-on #wdim{backdrop-filter:none!important;-webkit-backdrop-filter:none!important} html.wdim-on #cxdim.on{backdrop-filter:blur(11.4px) saturate(1.15)!important;-webkit-backdrop-filter:blur(11.4px) saturate(1.15)!important} html.wdim-on #desk > :not(#winlayer):not(.xm-snow), html.wdim-on #desk > :not(#winlayer):not(.xm-snow) *, html.cxdim-on #desk > :not(#winlayer):not(.xm-snow), html.cxdim-on #desk > :not(#winlayer):not(.xm-snow) *{animation-play-state:paused!important}'; document.head.appendChild(st);
   const sync = () => { const d = document.getElementById('cxdim'); document.documentElement.classList.toggle('cxdim-on', !!(d && d.classList.contains('on'))); };
   const hook = () => { const d = document.getElementById('cxdim'); if (!d) return setTimeout(hook, 400); new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['class'] }); sync(); }; hook(); })();
 
