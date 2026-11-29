@@ -7169,6 +7169,7 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
   html.msheet #desk #winlayer .win.cydet.float .cy-pstage .cy-pv,html.msheet #desk #winlayer .win.cydet.float .cf-stage .cy-pv{top:10px!important;bottom:4px!important}
   html.msheet #desk #winlayer .win.cydet.float .cy-pv .ph{-webkit-mask:linear-gradient(180deg,#000 90%,transparent 100%)!important;mask:linear-gradient(180deg,#000 90%,transparent 100%)!important}
   html.msheet #desk #winlayer .win.cydet.float .cy-pv .ph > img{object-fit:contain!important;object-position:50% 50%!important;transform:none!important}
+  html.msheet #desk #winlayer .win.cydet.float .cy-pv .ph:has(> img){background:transparent!important}   /* 사진 양옆 빈 곳에 민트 안 비치게 */
 }`; document.head.appendChild(st); })();
 
 /* 아래 음악 바 : 노래가 나와도 사진 칸은 네모 그대로 (동그라미로 안 바뀌게) · 긴 노래 제목은 버튼까지 안 가고 … 로 줄임 */
