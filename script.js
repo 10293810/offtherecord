@@ -6638,6 +6638,7 @@ html body #desk,html.m7 body #desk{background-color:#FEFEFE!important;background
 .tkroom .msg{font:400 11.5px/1.5 'Pretendard',sans-serif!important;padding:7px 12px!important;border-radius:18px!important;border:0!important;box-shadow:none!important;max-width:74%}
 .tkroom .msg.them{background:#EEF3F1!important;color:#14231E!important;margin-left:36px!important}
 .tkroom .msg.me{background:linear-gradient(135deg,#7FD7B1,#3FAE84)!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(47,156,116,.8)!important}
+.tkroom .msg.me{margin-right:0!important}   /* 내 사진은 안 보이니까 내 말풍선은 오른쪽 끝에 붙게 (진짜 문자처럼) */
 .tkroom .msg.emo{background:none!important;box-shadow:none!important;font-size:26px!important;padding:0 6px!important}
 .tk-re{align-self:flex-start;margin:-8px 0 0 44px;height:20px;padding:0 7px;border-radius:99px;background:#fff;box-shadow:0 1px 5px rgba(20,35,30,.15);font:500 9.5px/20px 'Pretendard',sans-serif;color:#3FAE84;position:relative;z-index:1}
 .tk-re.me{align-self:flex-end;margin:-8px 6px 0 0}
