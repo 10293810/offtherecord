@@ -593,7 +593,7 @@ const SITE = {
       "icon": "warn",
       "type": "dopa",
       "theme": "n",
-      "room": "ROOM 06",
+      "room": "ROOM 05",
       "title": "DOPAMINE",
       "sub": "OOC // 도파민 충전용",
       "folders": [
@@ -676,7 +676,7 @@ const SITE = {
       "id": "prompt",
       "name": "PROMPT",
       "type": "prompt",
-      "room": "ROOM 05",
+      "room": "ROOM 06",
       "sub": "BACKGROUND + OUTFIT",
       "hint": "세로 · 가로 사진이 섞여도 각자 모양에 맞게 보여요.",
       "cats": [
