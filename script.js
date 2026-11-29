@@ -7385,9 +7385,10 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 
 /* ---------- 도파민 폴더 안 : 번호 동그라미 조금 작게 · 맨 위 폴더 칸 조금 작게 ---------- */
 (() => { const st = document.createElement('style'); st.textContent = `
-.rm.rmz.dp .dpx-node{width:26px!important;height:26px!important;font-size:9.5px!important}
-.rm.rmz.dp .dpx-steps::before{left:12px!important}
-.rm.rmz.dp .dpx-steps li{gap:9px!important}
+.rm.rmz.dp .dpx-node{width:18px!important;height:18px!important;margin-top:8px;font-size:8px!important;border-width:1px!important}
+.rm.rmz.dp .dpx-steps::before{left:8.5px!important;width:1.5px!important}
+.rm.rmz.dp .dpx-steps li{gap:8px!important}
+.rm.rmz.dp .dpx-steps li.cur .dpx-node{box-shadow:0 0 0 2.5px var(--dpbg0,var(--sf)),0 0 0 3.5px var(--b2)!important}
 .rm.rmz.dp .dpx-head{padding:10px 13px 9px!important;border-radius:13px!important;margin-bottom:11px!important}
 .rm.rmz.dp .dpx-head > b{font-size:14px!important}
 .rm.rmz.dp .dpx-head p{margin-top:3px!important;font-size:11px!important;line-height:1.45!important}
