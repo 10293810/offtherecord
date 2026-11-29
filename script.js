@@ -6904,7 +6904,7 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
     if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; };
   const toRgb = (h, s, l) => { const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)].map(x => Math.round(x * 255)); };
   const HA = 154;                      // 대표 민트 (바탕에 깔던 연한 민트빛 계열)
-  const shift = (r, g, b) => { let [h, s, l] = toHsl(+r, +g, +b);
+  const shift0 = (r, g, b) => { let [h, s, l] = toHsl(+r, +g, +b);
     const greenish = h >= 95 && h <= 205;
     if (!greenish) return null;
     if (s < .22) { if (l > .97) return null; return toRgb(214, Math.min(s, .1), l); }          // 초록빛 도는 회색 → 차분한 쿨그레이
@@ -6913,6 +6913,20 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
     if (l >= .66) return toRgb(HA, .46, Math.max(l, .8));                                         // 연한 민트 → 파스텔 민트 (대표색)
     return toRgb(HA, .46, .56 + Math.max(0, Math.min(1, (l - .3) / .36)) * .12);                   // 중간 민트 → 파스텔 민트 (원래 진했던 건 조금 더 진하게 남겨서 구분돼요 · 글씨 · 선용)
   };
+  // ── R5 색감 (#99EEDD 기반 · 링크처럼 은은한 파스텔) : 연한 #B4EEE3 · 포인트 #6BD1BF · 진한 #3B9B90 ──
+  const R5 = (r, g, b, tx) => { const [h, s, l] = toHsl(r, g, b);
+    if (h >= 95 && h <= 215 && s >= .2) {
+      if (tx) return l >= .5 ? toRgb(169, .53, .58) : toRgb(173, .45, .42);   // 글씨는 연한 색으로 안 빠지게
+      if (l >= .9) return toRgb(200, .25, Math.max(l, .95));
+      if (l >= .74) return toRgb(168, .64, .82);
+      if (l >= .5) return toRgb(169, .53, .62);
+      return toRgb(173, .45, .42); }
+    if (s < .22 && l < .55) return toRgb(215, .2, Math.max(.1, l * .8));      // 회색 글씨 조금 더 또렷하게
+    if (s < .2 && l >= .82 && l < .97) return toRgb(205, .22, l - .03);        // 연한 선 조금 더 보이게
+    return null; };
+  window.__R5 = R5;
+  let TX = false, NOR5 = false;
+  const shift = (r, g, b) => { const c0 = shift0(r, g, b) || [+r, +g, +b]; if (NOR5) return shift0(r, g, b); const c1 = R5(c0[0], c0[1], c0[2], TX); return c1 || (shift0(r, g, b) ? c0 : null); };
   const remap = txt => txt.replace(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(\s*,\s*[\d.]+)?\s*\)/g, (m, r, g, b, a) => { const c = shift(r, g, b); return c ? (a ? `rgba(${c.join(', ')}${a})` : `rgb(${c.join(', ')})`) : m; })
     .replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (m, hx) => { if (hx.length === 3) hx = hx.split('').map(x => x + x).join(''); const c = shift(parseInt(hx.slice(0, 2), 16), parseInt(hx.slice(2, 4), 16), parseInt(hx.slice(4, 6), 16)); return c ? '#' + c.map(v => v.toString(16).padStart(2, '0')).join('') : m; });
   // 색만 그 자리에서 바꿔요 (규칙을 맨 뒤로 복사하면 크기 · 칸 규칙 순서가 뒤집혀서 모바일 아이콘이 커졌어요)
@@ -6924,7 +6938,7 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
       if (!/rgb|#[0-9a-f]{3}/i.test(r.style.cssText)) continue;
       const st = r.style, props = []; for (let i = 0; i < st.length; i++) props.push(st[i]);
       let m = mine.get(r); if (!m) mine.set(r, m = {});
-      for (const pr of props) { const v = st.getPropertyValue(pr); if (m[pr] === v) continue; const t = remap(v); if (t !== v) st.setProperty(pr, t, st.getPropertyPriority(pr)); m[pr] = st.getPropertyValue(pr); }
+      NOR5 = /wdim|cxdim/.test(r.selectorText); for (const pr of props) { const v = st.getPropertyValue(pr); if (m[pr] === v) continue; TX = pr === 'color' || pr === '-webkit-text-fill-color'; const t = remap(v); TX = false; if (t !== v) st.setProperty(pr, t, st.getPropertyPriority(pr)); m[pr] = st.getPropertyValue(pr); }
     } };
     for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} }
   };
@@ -7232,3 +7246,33 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
 .dz-head small{letter-spacing:.03em!important}
 .dz-chip{letter-spacing:.04em!important}
 `; document.head.appendChild(st); })();
+
+/* ---------- R5 색감 : 자바스크립트로 직접 칠한 색(style 속성 · SVG)도 같은 색감으로 ----------
+   창 뒤 흐린 배경(#wdim · #cxdim) · 도파민 창 · 변수(--…)는 그대로 */
+(() => {
+  const R5 = window.__R5; if (!R5) return;
+  const rx = /rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(\s*,\s*[\d.]+)?\s*\)|#([0-9a-f]{6}|[0-9a-f]{3})\b/gi;
+  const remap = (v, tx) => v.replace(rx, (m, r, g, b, a, hx) => { if (hx) { if (hx.length === 3) hx = hx.split('').map(x => x + x).join(''); r = parseInt(hx.slice(0, 2), 16); g = parseInt(hx.slice(2, 4), 16); b = parseInt(hx.slice(4, 6), 16); }
+    const c = R5(+r, +g, +b, tx); if (!c) return m; return hx ? '#' + c.map(x => x.toString(16).padStart(2, '0')).join('') : a ? `rgba(${c.join(', ')}${a})` : `rgb(${c.join(', ')})`; });
+  const seen = new WeakMap();
+  const skip = el => el.id === 'wdim' || el.id === 'cxdim' || !!el.closest('.dp');
+  const fix = el => {
+    if (!(el instanceof Element)) return;
+    const sv = el.getAttribute('style');
+    if (sv && seen.get(el) !== sv && /rgb|#/i.test(sv) && !skip(el)) {
+      const st = el.style;
+      for (let i = 0; i < st.length; i++) { const p = st[i]; if (p.startsWith('--')) continue; const v = st.getPropertyValue(p); if (!/rgb|#/i.test(v)) continue; const t = remap(v, p === 'color'); if (t !== v) st.setProperty(p, t, st.getPropertyPriority(p)); }
+      seen.set(el, el.getAttribute('style'));
+    }
+    if (el instanceof SVGElement) for (const a of ['fill', 'stroke', 'stop-color']) { const v = el.getAttribute(a); if (v && /rgb|#/i.test(v) && el.dataset.r5 !== a + v) { const t = remap(v, false); if (t !== v) el.setAttribute(a, t); el.dataset.r5 = a + el.getAttribute(a); } }
+  };
+  const all = root => { fix(root); root.querySelectorAll && root.querySelectorAll('[style],svg [fill],svg [stroke],stop[stop-color]').forEach(fix); };
+  const go = () => all(document.body);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') fix(m.target); else m.addedNodes.forEach(n => n.nodeType === 1 && all(n)); } })
+    .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke', 'stop-color'] });
+  go(); [300, 1500, 3500].forEach(t => setTimeout(go, t)); addEventListener('load', () => setTimeout(go, 200));
+  // 왼쪽 위 · 오른쪽 아래 모서리 그라데이션 : 링크처럼 아주 은은하게 (R5 연한 민트를 더 옅게)
+  const glow = () => { const d = document.getElementById('desk'), i = document.getElementById('intro');
+    d && d.style.setProperty('--glow', 'rgba(196,238,229,.38)'); i && i.style.setProperty('--glowb', 'rgba(196,238,229,.38)'); };
+  glow(); [100, 600, 2000].forEach(t => setTimeout(glow, t));
+})();
