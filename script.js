@@ -7349,12 +7349,15 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
 /* ---------- 영어 글자 사이 띄움 없애기 (syringe 처럼 딱 붙게) : 모든 글씨의 넓은 자간을 0 으로 ---------- */
 (() => {
   const T = '-0.025em';   // 거의 붙게 (공백이 안 보일 정도)
-  const wide = v => { v = String(v).trim(); if (v === T) return false; if (v === '0' || v === 'normal') return true; const m = /^(-?[\d.]+)(em|px|rem)$/.exec(v); if (!m) return false; const n = +m[1]; return m[2] === 'px' ? n > -.3 : n > -.02; };
-  const seen = new WeakSet();
-  const walk = rs => { for (const r of rs) { if (r.cssRules && (r.type === 4 || r.type === 12)) { walk(r.cssRules); continue; } const st = r.style; if (!st) continue; const v = st.getPropertyValue('letter-spacing'); if (v && wide(v)) st.setProperty('letter-spacing', T, st.getPropertyPriority('letter-spacing')); } };
+  const done = new WeakMap();   // 규칙마다 내가 바꾼 값 (두 번 당기지 않게)
+  // 넓거나 0 인 자간 → T · 원래 좁게 붙어 있던 큰 제목(마이너스)도 0.025em 더 당겨요
+  const next = v => { v = String(v).trim(); if (v === '0' || v === 'normal') return T; const m = /^(-?[\d.]+)(em|px|rem)$/.exec(v); if (!m) return null; let n = +m[1];
+    if (m[2] === 'px') { if (n > -.3) return T; return (n - .4).toFixed(2) + 'px'; }
+    if (n > -.02) return T; return (n - .025).toFixed(3) + 'em'; };
+  const walk = rs => { for (const r of rs) { if (r.cssRules && (r.type === 4 || r.type === 12)) { walk(r.cssRules); continue; } const st = r.style; if (!st) continue; const v = st.getPropertyValue('letter-spacing'); if (!v || done.get(r) === v) continue; const t = next(v); if (t) st.setProperty('letter-spacing', t, st.getPropertyPriority('letter-spacing')); done.set(r, st.getPropertyValue('letter-spacing')); } };
   const run = () => { for (const sh of document.styleSheets) { try { walk(sh.cssRules); } catch (e) {} }
-    document.querySelectorAll('[style*="letter-spacing"]').forEach(el => { if (wide(el.style.letterSpacing)) el.style.letterSpacing = T; }); };
-  const b0 = document.createElement('style'); b0.textContent = 'html body{letter-spacing:' + T + '}'; document.head.appendChild(b0);
+    document.querySelectorAll('[style*="letter-spacing"]').forEach(el => { const v = el.style.letterSpacing; if (done.get(el) === v) return; const t = next(v); if (t) el.style.letterSpacing = t; done.set(el, el.style.letterSpacing); }); };
+  const b0 = document.createElement('style'); b0.textContent = 'html body{letter-spacing:' + T + '}'; document.head.appendChild(b0); try { done.set(b0.sheet.cssRules[0], T); } catch (e) {}
   run(); [100, 600, 1500, 3500].forEach(t => setTimeout(run, t)); addEventListener('load', () => setTimeout(run, 100));
   new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeName === 'STYLE' || n.nodeName === 'LINK'))) requestAnimationFrame(run); }).observe(document.head, { childList: true });
 })();
