@@ -6913,14 +6913,14 @@ html.sye-editing #winlayer .cxwin [data-ci] .cx-ov,html.sye-editing #winlayer .c
     if (l >= .66) return toRgb(HA, .46, Math.max(l, .8));                                         // 연한 민트 → 파스텔 민트 (대표색)
     return toRgb(HA, .46, .56 + Math.max(0, Math.min(1, (l - .3) / .36)) * .12);                   // 중간 민트 → 파스텔 민트 (원래 진했던 건 조금 더 진하게 남겨서 구분돼요 · 글씨 · 선용)
   };
-  // ── R5 색감 (#99EEDD 기반 · 링크처럼 은은한 파스텔) : 연한 #B4EEE3 · 포인트 #6BD1BF · 진한 #3B9B90 ──
+  // ── R4 색감 (#99EEDD 에 가장 가깝게) : 연한 #A6EDDF · 포인트 #69D3BE · 진한 #359787 ──
   const R5 = (r, g, b, tx) => { const [h, s, l] = toHsl(r, g, b);
     if (h >= 95 && h <= 215 && s >= .2) {
-      if (tx) return l >= .5 ? toRgb(169, .53, .58) : toRgb(173, .45, .42);   // 글씨는 연한 색으로 안 빠지게
+      if (tx) return l >= .5 ? toRgb(168, .55, .58) : toRgb(170, .48, .40);   // 글씨는 연한 색으로 안 빠지게
       if (l >= .9) return toRgb(200, .25, Math.max(l, .95));
-      if (l >= .74) return toRgb(168, .64, .82);
-      if (l >= .5) return toRgb(169, .53, .62);
-      return toRgb(173, .45, .42); }
+      if (l >= .74) return toRgb(168, .66, .79);
+      if (l >= .5) return toRgb(168, .55, .62);
+      return toRgb(170, .48, .40); }
     if (s < .22 && l < .55) return toRgb(215, .2, Math.max(.1, l * .8));      // 회색 글씨 조금 더 또렷하게
     if (s < .2 && l >= .82 && l < .97) return toRgb(205, .22, l - .03);        // 연한 선 조금 더 보이게
     return null; };
