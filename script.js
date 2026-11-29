@@ -2724,7 +2724,7 @@ let pairOv = null, cxAnim = true;   // 페어 목록 창 위에 띄운 페어 (�
 function cxShift() {
   const L = charLayout(), a = wins.get('chars'); if (!L || !a) return;
   const side = wins.get('chardet') || wins.get('agent'), wz = +a.el.dataset.wz || 1;
-  const x = side ? L.list.x : L.solo, from = parseFloat(a.el.style.left) || 0, to = x / wz;
+  const x = wins.get('agent') ? (agentLayout()?.listX ?? L.list.x) : side ? L.list.x : L.solo, from = parseFloat(a.el.style.left) || 0, to = x / wz;
   if (Math.abs(from - to) < 1) return;
   a.el.style.left = to + 'px';   // 자리는 바로 옮기고, 보이는 움직임은 transform 으로 (가볍게)
   a.el.animate([{ transform: `translateX(${(from - to) * wz}px)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,.9,.25,1)' });
@@ -2954,12 +2954,21 @@ function drawAgent(rec) {
     <span class="r">${m.bgm != null ? `<button data-song="${m.bgm}">♪ BGM</button>` : ''}${m.song != null ? `<button data-song="${m.song}">♪ CHARACTER SONG</button>` : ''}</span></div>
     <div class="mp-scroll">${body}</div></div>`;
 }
+// ARCH 상세(AGENT) 창 : syringe(퓨어.kr) 에이전트 창과 같은 실제 크기 560×596 (화면이 좁으면 남는 자리만큼만)
+const AGENT_W = 560, AGENT_H = 596;
+function agentLayout() {
+  const L = charLayout(); if (!L) return null;
+  const gap = L.det.x - L.list.x - L.list.w, lw = L.list.w;
+  const w = Math.min(AGENT_W / Z, deskW() - 24 - lw - gap), h = Math.min(AGENT_H / Z, L.list.h);
+  const x = Math.max(12, Math.round((deskW() - lw - gap - w) / 2)) + lw + gap, y = Math.round(L.list.y + (L.list.h - h) / 2);
+  return { x, y, w: Math.round(w), h: Math.round(h), abs: true, listX: x - gap - lw };
+}
 function openAgent() {
   const ex = wins.get('agent'); agentTab = 'profile';
   if (ex) { drawAgent(ex); ex.el.classList.remove('min'); focusWin('agent'); return; }
   openWin('agent', {
     head: `<span class="dots3 g"><i></i><i></i><i></i></span><span class="win-t" style="font-weight:800">AGENT PROFILE</span><span class="win-s mcode"></span>`, acc: true,
-    cls: 'memberwin agentwin', title: 'Profile', task: 'Profile', x: 552, y: 60, w: 440, h: 680, ...(charLayout()?.det || {}),
+    cls: 'memberwin agentwin', title: 'Profile', task: 'Profile', x: 552, y: 60, w: 440, h: 680, ...(agentLayout() || {}),
     foot: `<span class="mf">FILE 01 / 02</span><span class="sig"><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px;opacity:.35"></i></span><span class="ft"></span>`, footCls: 'mono',
     render(b, rec) {
       b.style.cssText = 'display:flex;flex-direction:column;overflow:hidden';
@@ -7204,3 +7213,15 @@ const paint = el => { const m = el.className.match(/dp-([a-n])\b/); if (!m || el
 const go = () => document.querySelectorAll('.dp').forEach(paint);
 new MutationObserver(go).observe(document.body, { childList: true, subtree: true }); go();
 })();
+
+/* ---------- 아이콘 창 안 글씨 크기 : syringe 창 글씨 크기에 맞춰 살짝 작게 (창 크기 · 제목 줄은 그대로) ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+@media (min-width:721px) and (min-height:600px){ .win.dzwin .dz-body{zoom:.9} }
+`; document.head.appendChild(st); })();
+
+/* ---------- ARCH 목록 카드 : 이름 · 속성 글씨를 세이란 · FRONTLINE · ETC 카드(이름 · 영어 이름)와 같은 글씨로 ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+#desk .win.cxwin .rs-card{container-type:inline-size}
+#desk .win.cxwin .rs-card .ov b{font:800 clamp(10px,10cqw,16px)/1.25 'IBM Plex Sans KR',sans-serif!important;letter-spacing:0!important;text-shadow:none!important;word-break:keep-all}
+#desk .win.cxwin .rs-card .ov i{font:500 10px/1.3 'DM Mono','IBM Plex Sans KR',monospace!important;letter-spacing:0!important}
+`; document.head.appendChild(st); })();
