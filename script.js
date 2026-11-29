@@ -7276,3 +7276,53 @@ new MutationObserver(go).observe(document.body, { childList: true, subtree: true
     d && d.style.setProperty('--glow', 'rgba(196,238,229,.38)'); i && i.style.setProperty('--glowb', 'rgba(196,238,229,.38)'); };
   glow(); [100, 600, 2000].forEach(t => setTimeout(glow, t));
 })();
+
+/* ---------- 비밀번호 화면 : 작은 자물쇠 + 동그라미(입력하면 하나씩 진해져요) ---------- */
+(() => {
+  const st = document.createElement('style'); st.textContent = `
+#intro.gt.glk .gt-gate{width:300px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+#intro.gt.glk .gt-lock{display:none}
+#intro.gt.glk .gk-lk{width:64px;height:76px;filter:drop-shadow(0 12px 16px rgba(53,151,135,.28))}
+#intro.gt.glk .gk-lk svg{width:100%;height:100%;overflow:visible}
+#intro.gt.glk .gk-lk .sh{transition:transform .45s cubic-bezier(.3,1.6,.5,1);transform-origin:46px 34px}
+#intro.gt.glk .gt-gate.ok .gk-lk .sh{transform:translateY(-8px) rotate(18deg)}
+#intro.gt.glk .gt-gate.no .gk-lk{animation:gk-wig .4s}
+@keyframes gk-wig{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#intro.gt.glk .gt-gate > small{margin-top:16px;color:#359787}
+#intro.gt.glk .gt-gate > p{margin:4px 0 18px;font-size:14px;color:#4A555E}
+#intro.gt.glk .gt-pw{width:auto;height:34px;padding:0 6px;background:none!important;border:0!important;box-shadow:none!important;align-items:center;justify-content:center;cursor:text}
+#intro.gt.glk .gt-pw input{position:absolute;inset:-8px -20px;width:auto;height:auto;padding:0;opacity:0;font-size:16px;color:transparent;caret-color:transparent;cursor:text}
+#intro.gt.glk .gt-pw button{display:none}
+#intro.gt.glk .gk-dots{display:flex;gap:16px;pointer-events:none}
+#intro.gt.glk .gk-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(105,211,190,.5);background:transparent;transition:background .18s,border-color .18s,transform .18s}
+#intro.gt.glk .gk-dots i.on{background:#69D3BE;border-color:#69D3BE;animation:gk-pop .22s}
+#intro.gt.glk .gt-pw:focus-within .gk-dots i:not(.on){border-color:rgba(105,211,190,.8)}
+@keyframes gk-pop{50%{transform:scale(1.3)}}
+#intro.gt.glk .gt-gate.no .gk-dots i{border-color:#E5566E;background:#E5566E}
+#intro.gt.glk .gt-err{margin-top:12px}
+#intro.gt.glk form.gt-gate > .xm[data-k="cap"],#intro.gt.glk form.gt-gate > .xm[data-k="wr"],#intro.gt.glk form.gt-gate > .xm[data-k="bb"]{display:none!important}
+#intro.gt.glk form.gt-gate > .xm[data-k="deer"]{left:58px!important;top:14px!important}
+#intro.gt.glk form.gt-gate > .xm[data-k="st"]{right:88px!important;top:-6px!important}
+`; document.head.appendChild(st);
+  const LOCK = `<svg viewBox="0 0 64 76"><defs><linearGradient id="gks" x1="0" x2="1"><stop offset="0" stop-color="#D9E3E6"/><stop offset=".5" stop-color="#A9BBC0"/><stop offset="1" stop-color="#CBD7DA"/></linearGradient><linearGradient id="gkb" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#C6F5EB"/><stop offset=".55" stop-color="#8DE2D0"/><stop offset="1" stop-color="#5CC8B3"/></linearGradient></defs>
+    <path class="sh" d="M18 34V22a14 14 0 0 1 28 0v12" fill="none" stroke="url(#gks)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="4" y="30" width="56" height="44" rx="16" fill="url(#gkb)"/><rect x="7.5" y="33.5" width="49" height="37" rx="13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M12 38c6-3 18-4 26-3" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="32" cy="50" r="5" fill="#2E4A45"/><path d="M30 53h4l1.2 8h-6.4z" fill="#2E4A45"/></svg>`;
+  const go = () => {
+    const IN = document.getElementById('intro'), f = IN && IN.querySelector('form.gt-gate');
+    if (!f) { if (IN && document.readyState !== 'complete') setTimeout(go, 80); return; }
+    if (f.dataset.glk) return; f.dataset.glk = 1; IN.classList.add('glk');
+    const D0 = typeof S !== 'undefined' ? S : (typeof SITE !== 'undefined' ? SITE : {}), PW = String(D0.intro?.lock?.password ?? '').trim(), n = Math.max(1, Math.min(PW.length || 4, 12));
+    const lk = f.querySelector('.gt-lock'), pw = f.querySelector('.gt-pw'), inp = pw.querySelector('input');
+    lk.insertAdjacentHTML('afterend', `<div class="gk-lk">${LOCK}</div>`);
+    if (/^\d+$/.test(PW)) inp.setAttribute('inputmode', 'numeric');
+    pw.insertAdjacentHTML('beforeend', `<span class="gk-dots">${'<i></i>'.repeat(n)}</span>`);
+    const dots = [...pw.querySelectorAll('.gk-dots i')];
+    const draw = () => { const k = inp.value.length; dots.forEach((d, i) => d.classList.toggle('on', i < k)); };
+    inp.addEventListener('input', () => { if (inp.value.length > n) inp.value = inp.value.slice(0, n); draw(); if (inp.value.length >= n) setTimeout(() => f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true })), 140); });
+    f.addEventListener('submit', () => setTimeout(() => { if (!f.classList.contains('ok')) { inp.value = ''; draw(); } }, 450));
+    f.addEventListener('click', () => inp.focus());
+  };
+  go();
+})();
