@@ -7382,3 +7382,14 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 .rm.rmz.dp-n .dpx-steps li.cur .dpx-node{box-shadow:0 0 0 4px var(--dpbg0),0 0 0 5.5px var(--b2)!important}
 .rm.rmz.dp-n .dz-num{filter:none!important}
 `; document.head.appendChild(st); })();
+
+/* ---------- 도파민 폴더 안 : 번호 동그라미 조금 작게 · 맨 위 폴더 칸 조금 작게 ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+.rm.rmz.dp .dpx-node{width:26px!important;height:26px!important;font-size:9.5px!important}
+.rm.rmz.dp .dpx-steps::before{left:12px!important}
+.rm.rmz.dp .dpx-steps li{gap:9px!important}
+.rm.rmz.dp .dpx-head{padding:10px 13px 9px!important;border-radius:13px!important;margin-bottom:11px!important}
+.rm.rmz.dp .dpx-head > b{font-size:14px!important}
+.rm.rmz.dp .dpx-head p{margin-top:3px!important;font-size:11px!important;line-height:1.45!important}
+.rm.rmz.dp .dpx-hm{margin-top:7px!important}
+`; document.head.appendChild(st); })();
