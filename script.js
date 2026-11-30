@@ -5111,7 +5111,7 @@ function syLayout() {
   if (t && hero) { t.style.removeProperty('--tfit'); const max = hero.clientWidth - 44 - 27 - 300 - 46, w = t.scrollWidth; if (w > max) t.style.setProperty('--tfit', (max / w).toFixed(4)); }
   // 선·키커·큰글씨·칩 세로 배치 : 큰 글씨 위/아래 '눈에 보이는' 공백을 똑같이 맞추고, 남는 높이는 위아래 여백으로
   if (hero && t) { const pr = hero.querySelector('.sy-pairrow');
-    if (pr) { ['--lb', '--kb', '--tb', '--pb'].forEach(k => hero.style.removeProperty(k));
+    if (pr) { ['--lb', '--kb', '--tb', '--pb'].forEach(k => hero.style.removeProperty(k)); desk.style.removeProperty('--hcut');
       const H = hero.clientHeight, P = pr.offsetHeight, tf0 = parseFloat(t.style.getPropertyValue('--tfit')) || 1;
       const fs0 = parseFloat(getComputedStyle(t).fontSize) / tf0 * tf0;
       const cv = syLayout._c || (syLayout._c = document.createElement('canvas').getContext('2d'));
@@ -5123,11 +5123,11 @@ function syLayout() {
       const fs = fs0 * f, m = met(fs); G = Math.max(18, G);
       if (f < 1) t.style.setProperty('--tfit', (tf0 * f).toFixed(4));
       const extra = Math.max(0, H - need(fs, G)), pb = MB + extra / 2;
-      const G2 = G * 2.3 / (1 + GB);                          // 예전 두 공백 합을 그대로 쓰되 위·아래를 눈으로 같게 나눠요
-      const tb = pb + P + G2 * GB - m.below;                 // 큰 글씨 baseline이 칩 위 G 만큼
-      const kb = tb + m.below + m.cap + G2 - KV;          // 키커 글자 바닥이 큰 글씨 윗선 위 G 만큼
+      const cut = G * (1.3 - GB);                            // 큰 글씨 아래 공백이 줄어든 만큼 배너 높이도 줄여요 (배너 위/아래 여백은 예전 그대로)
+      const tb = pb + P + G * GB - m.below;                 // 큰 글씨 baseline이 칩 위 G 만큼
+      const kb = tb + m.below + m.cap + G - KV;          // 키커 글자 바닥이 큰 글씨 윗선 위 G 만큼
       const lb = kb + KH + G1;
-      [['--pb', pb], ['--tb', tb], ['--kb', kb], ['--lb', lb]].forEach(([k, v]) => hero.style.setProperty(k, v.toFixed(1) + 'px')); } }
+      [['--pb', pb], ['--tb', tb], ['--kb', kb], ['--lb', lb]].forEach(([k, v]) => hero.style.setProperty(k, v.toFixed(1) + 'px')); desk.style.setProperty('--hcut', cut.toFixed(1) + 'px'); } }
 }
 (function syringe() {
   const C = S.clinic; if (!C) return;
@@ -5163,7 +5163,7 @@ function syLayout() {
   /* 무대 */
   #desk .stage{position:absolute!important;inset:0!important;padding:0!important;overflow:visible!important}
   #desk .stage .leftcol{position:absolute!important;left:18px!important;top:54px!important;right:292px!important;bottom:68px!important;width:auto!important;height:auto!important;transform:none!important;zoom:1!important;margin:0!important;scale:none!important;translate:none!important;rotate:none!important}
-  #desk .stage .leftcol .hz.ltop{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;height:calc(100% - 576px)!important;min-height:190px!important;transform:none!important;margin:0!important;zoom:1!important}
+  #desk .stage .leftcol .hz.ltop{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;height:calc(100% - 576px - var(--hcut,0px))!important;min-height:190px!important;transform:none!important;margin:0!important;zoom:1!important}
   /* 위 배너 */
   .sy-hero{--syf:var(--syb);position:absolute;inset:0;border-radius:20px;background:radial-gradient(120% 140% at 20% 0%,#F6F9F1 0%,#EEF5EC 55%,#E7F1EA 100%);border:1px solid #DCE9E1;box-shadow:0 10px 26px rgba(30,70,60,.06),inset 0 1px 0 #fff;overflow:visible;font-family:var(--syf);color:var(--sy-ink)}
   .sy-hero::before{content:'';position:absolute;left:10px;top:10px;width:16px;height:16px;border:1.4px solid rgba(80,170,130,.45);border-right:0;border-bottom:0;border-radius:12px 0 0 0}
@@ -5193,7 +5193,7 @@ function syLayout() {
   .sy-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9BE0C3,#6CCBA6)}
   .sy-sub{position:absolute;left:0;right:0;top:119px;display:flex;justify-content:space-between;font:500 9.5px var(--syf);letter-spacing:.03em;color:#7F8F8A}
   /* 아이콘 창 */
-  #desk .stage .leftcol .apps-panel{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:556px!important;margin:0!important;padding:0!important;border-radius:18px!important;background:rgba(252,254,253,.94)!important;border:1px solid #E3ECE8!important;box-shadow:0 10px 24px rgba(30,70,60,.06)!important;transform:none!important;zoom:1!important;overflow:visible!important}
+  #desk .stage .leftcol .apps-panel{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:calc(556px + var(--hcut,0px))!important;margin:0!important;padding:0!important;border-radius:18px!important;background:rgba(252,254,253,.94)!important;border:1px solid #E3ECE8!important;box-shadow:0 10px 24px rgba(30,70,60,.06)!important;transform:none!important;zoom:1!important;overflow:visible!important}
   #desk .apps-panel .panel-tab{position:absolute!important;left:22px!important;top:-21px!important;height:21px!important;padding:0 6px 0 10px!important;display:flex!important;align-items:center!important;gap:6px!important;border-radius:9px 9px 0 0!important;background:rgba(252,254,253,.94)!important;border:1px solid #E3ECE8!important;border-bottom:0!important;box-shadow:none!important}
   #desk .apps-panel .panel-tab i{display:none!important}
   #desk .apps-panel .panel-tab span{font:800 7.5px var(--syf)!important;letter-spacing:.14em!important;color:#1E2A27!important;background:none!important;-webkit-text-fill-color:currentColor!important}
