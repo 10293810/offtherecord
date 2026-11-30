@@ -966,8 +966,10 @@ Object.assign(P, {
   ampli: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="13.5" r="4"/><circle cx="12" cy="13.5" r="1.2"/><path d="M6.5 7h.01M9.5 7h.01M17 7h1"/>',
   syplus: '<path d="M12 5v14M5 12h14"/>'
 });
+// 7×12 로 늘리면서 새 아이콘 12개
+Object.assign(P, {clipcheck: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', poster: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="m12 6.5 1.3 2.6 2.9.4-2.1 2 .5 2.8L12 13l-2.6 1.3.5-2.8-2.1-2 2.9-.4z"/><path d="M8 18h8"/>', wand: '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M12.2 6.2 11 5M3 21l9-9"/>', door: '<path d="M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.6v16.1a.5.5 0 0 1-.6.5l-4.8-.9A2 2 0 0 1 6 18.4V5.6a2 2 0 0 1 1.6-2l4.8-1a.5.5 0 0 1 .6.5z"/>', table: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>', inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>', megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>', trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/>', rec: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>', coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>', key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>', film: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>'});
 const GRID_APPS = APPS.concat(EXTRA_APPS, [{ id: 'notice', name: 'Notice', icon: 'bell', t: 'soft' }],
-  (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 72);
+  (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 84);
 // D-DAY 바로 옆으로 : Profile · List · Linked · OOC · Dopamine · Prompt (나머지는 한 칸씩 뒤로)
 { const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt', 'links'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
   mv.forEach(a => GRID_APPS.splice(GRID_APPS.indexOf(a), 1)); GRID_APPS.splice(GRID_APPS.findIndex(a => a.id === 'dday') + 1, 0, ...mv); }
@@ -7402,4 +7404,12 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 (() => { const st = document.createElement('style'); st.textContent = `
 #winlayer *,#winlayer .win{scrollbar-width:none!important;-ms-overflow-style:none!important}
 #winlayer *::-webkit-scrollbar,#winlayer .win::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+`; document.head.appendChild(st); })();
+
+/* ---------- 아이콘 판 7 × 12 : 줄이 하나 늘어난 만큼 아이콘을 살짝 작게 · 줄 사이를 살짝 좁게 ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+#desk .stage .leftcol .apps{grid-template-rows:repeat(7,auto)!important;inset:22px 2px 16px!important}
+#desk .apps .app-tile{gap:calc(5px * var(--sy-ts,1))!important}
+#desk .apps .app-ic.tilebox{width:calc(48px * var(--sy-ts,1))!important;height:calc(48px * var(--sy-ts,1))!important;border-radius:calc(11px * var(--sy-ts,1))!important}
+#desk .apps .app-ic.tilebox svg{width:calc(18.5px * var(--sy-ts,1))!important;height:calc(18.5px * var(--sy-ts,1))!important}
 `; document.head.appendChild(st); })();
