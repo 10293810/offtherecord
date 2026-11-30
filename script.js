@@ -7408,7 +7408,7 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 
 /* ---------- 아이콘 판 7 × 12 : 줄이 하나 늘어난 만큼 아이콘을 살짝 작게 · 줄 사이를 살짝 좁게 ---------- */
 (() => { const st = document.createElement('style'); st.textContent = `
-#desk .stage .leftcol .apps{grid-template-rows:repeat(7,auto)!important;inset:22px 2px 16px!important}
+#desk .stage .leftcol .apps{grid-template-rows:repeat(7,auto)!important;inset:19.5px 2px 18.5px!important}
 #desk .apps .app-tile{gap:calc(5px * var(--sy-ts,1))!important;font-size:calc(7.6px * var(--sy-ts,1))!important}
 #desk .apps .app-ic.tilebox{width:calc(48px * var(--sy-ts,1))!important;height:calc(48px * var(--sy-ts,1))!important;border-radius:calc(11px * var(--sy-ts,1))!important}
 #desk .apps .app-ic.tilebox svg{width:calc(18.5px * var(--sy-ts,1))!important;height:calc(18.5px * var(--sy-ts,1))!important}
