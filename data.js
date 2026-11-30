@@ -1631,6 +1631,246 @@ const SITE = {
       "name": "Snowball",
       "icon": "snowglobe",
       "type": "snowball"
+    },
+    {
+      "id": "rehearsal",
+      "name": "Rehearsal",
+      "icon": "clipcheck",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "poster",
+      "name": "Poster",
+      "icon": "poster",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "lightstick",
+      "name": "Lightstick",
+      "icon": "wand",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "clubroom",
+      "name": "Club Room",
+      "icon": "door",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "timetable",
+      "name": "Timetable",
+      "icon": "table",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "request",
+      "name": "Request",
+      "icon": "inbox",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "cheer",
+      "name": "Cheer",
+      "icon": "megaphone",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "award",
+      "name": "Award",
+      "icon": "trophy",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "recorder",
+      "name": "Recorder",
+      "icon": "rec",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "Café",
+      "icon": "coffee",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "locker",
+      "name": "Locker",
+      "icon": "key",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
+    },
+    {
+      "id": "photobooth",
+      "name": "Photo Booth",
+      "icon": "film",
+      "type": "list",
+      "rows": [
+        [
+          "항목 1",
+          "11.21"
+        ],
+        [
+          "항목 2",
+          "11.18"
+        ],
+        [
+          "항목 3",
+          "11.15"
+        ]
+      ]
     }
   ],
 
