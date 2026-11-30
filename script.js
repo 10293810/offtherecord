@@ -5322,7 +5322,10 @@ html:not(.sy-owner) .sy-write,html:not(.sy-owner) #desk .top-r .sq.sy-write{disp
   $$('.apps .app-tile, #launcher .app-tile').forEach(t => [...t.childNodes].forEach(n => { if (n.nodeType === 3 && /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(n.textContent)) { const b = document.createElement('span'); b.className = 'cjk'; b.textContent = n.textContent; n.replaceWith(b); } }));
   const tab = $('.apps-panel .panel-tab'); tab && tab.insertAdjacentHTML('beforeend', `<b class="sy-cnt">${$$('.apps-panel .apps .app-tile').length}</b>`);
   // 시안 아이콘 칸 색 (자리 순서대로) : 0 흰색 · 1 민트 · 2 진한 초록 · 3 검정
-  const SYM = [0,0,1,3,0,0,0,0,1,2, 0,0,0,0,0,0,0,1,0,0, 0,0,0,0,1,0,2,0,0,0, 0,1,0,2,0,0,0,0,1,0, 2,0,0,0,0,1,0,2,0,0];
+  const SYM = [0,0,1,3,0,0,0,0,1,2, 0,0,0,0,0,0,0,1,0,0, 0,0,0,0,1,0,2,0,0,0, 0,1,0,2,0,0,0,0,1,0, 2,0,0,0,0,1,0,2,
+    0,1,0,0,0,0,3,0,1,0,2,0,   // 5번째 줄 (아래 세 줄에도 민트 · 진한 칸)
+    0,0,0,1,0,2,0,0,0,3,0,1,
+    1,0,3,0,0,0,0,1,0,0,2,0];
   $$('.apps-panel .apps .app-ic.tilebox').forEach((t, i) => { if (SYM[i]) t.classList.add('sy' + SYM[i]); });
   fit();
   syTheme();
