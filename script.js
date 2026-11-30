@@ -5117,14 +5117,15 @@ function syLayout() {
       const cv = syLayout._c || (syLayout._c = document.createElement('canvas').getContext('2d'));
       const met = fs => { cv.font = `900 ${fs}px Pretendard, sans-serif`; const m = cv.measureText('UNRELEASED'), fa = m.fontBoundingBoxAscent ?? fs * .95, fd = m.fontBoundingBoxDescent ?? fs * .24, base = (fs - fa - fd) / 2 + fa, cap = m.actualBoundingBoxAscent || fs * .72; return { base, cap, below: fs - base }; };
       const KH = 12, KV = 2.5, G1 = 14, MT = 22, MB = 20, GB = .92;   // GB : 큰 글씨 아래(PURE × UXI 쪽) 공백 = 위(키커 쪽) 공백과 눈으로 같게   // 10×6 으로 배너가 낮아져서 위/아래 여백을 줄였어요 (예전 34 · 26)   // 키커 높이, 키커 글자 아래 여백, 선↔키커, 위/아래 여백
-      const need = (fs, G) => { const m = met(fs); return MB + P + G * GB + m.cap + G + KH - KV + MT; };   // 위 초록 선은 빼서 그 자리만큼 여백으로   // 큰 글씨 아래(칩 쪽) 여백을 1.3배로
+      const need = (fs, G) => { const m = met(fs); return MB + P + G * 1.3 + m.cap + G + KH - KV + MT; };   // 배너 위/아래 여백은 예전 그대로   // 위 초록 선은 빼서 그 자리만큼 여백으로   // 큰 글씨 아래(칩 쪽) 여백을 1.3배로
       let f = 1, G = 0;
       for (; f > .66; f -= .01) { const fs = fs0 * f, m = met(fs); G = Math.min(.42 * m.cap, (H - need(fs, 0)) / 2.3); if (G >= .36 * m.cap && G >= 19) break; }   // 큰 글씨 위아래가 붙지 않게 (여백 최소 21)
       const fs = fs0 * f, m = met(fs); G = Math.max(18, G);
       if (f < 1) t.style.setProperty('--tfit', (tf0 * f).toFixed(4));
       const extra = Math.max(0, H - need(fs, G)), pb = MB + extra / 2;
-      const tb = pb + P + G * GB - m.below;                 // 큰 글씨 baseline이 칩 위 G 만큼
-      const kb = tb + m.below + m.cap + G - KV;          // 키커 글자 바닥이 큰 글씨 윗선 위 G 만큼
+      const G2 = G * 2.3 / (1 + GB);                          // 예전 두 공백 합을 그대로 쓰되 위·아래를 눈으로 같게 나눠요
+      const tb = pb + P + G2 * GB - m.below;                 // 큰 글씨 baseline이 칩 위 G 만큼
+      const kb = tb + m.below + m.cap + G2 - KV;          // 키커 글자 바닥이 큰 글씨 윗선 위 G 만큼
       const lb = kb + KH + G1;
       [['--pb', pb], ['--tb', tb], ['--kb', kb], ['--lb', lb]].forEach(([k, v]) => hero.style.setProperty(k, v.toFixed(1) + 'px')); } }
 }
