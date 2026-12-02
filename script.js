@@ -5093,10 +5093,10 @@ function syHero() {
   h.querySelector('.sy-dots').innerHTML = list.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
 }
 function syPass(el) {
-  const W = deskW(), z = (238 + 34) / 308;   // 디데이 창 : 예전 비율 그대로 크게
-  if (WKZ) { el.style.zoom = ''; el.style.transformOrigin = '0 0'; el.style.transform = `scale(${z})`; el.dataset.wz = 1; el.style.width = '308px'; el.style.left = Math.round(W - 19 - 238 - 34) + 'px'; el.style.top = '54px'; syLayout(); return; }
+  const W = deskW(), z = (238 + 52) / 308;   // 디데이 창 : 예전 비율 그대로 크게
+  if (WKZ) { el.style.zoom = ''; el.style.transformOrigin = '0 0'; el.style.transform = `scale(${z})`; el.dataset.wz = 1; el.style.width = '308px'; el.style.left = Math.round(W - 19 - 238 - 52) + 'px'; el.style.top = '54px'; syLayout(); return; }
   el.style.zoom = z; el.dataset.wz = z;
-  el.style.width = '308px'; el.style.left = Math.round((W - 19 - 238 - 34) / z) + 'px'; el.style.top = Math.round(54 / z) + 'px';
+  el.style.width = '308px'; el.style.left = Math.round((W - 19 - 238 - 52) / z) + 'px'; el.style.top = Math.round(54 / z) + 'px';
   syLayout();
 }
 function syLayout() {
@@ -5162,7 +5162,7 @@ function syLayout() {
   #desk .top-r .sq svg{width:9px!important;height:9px!important}
   /* 무대 */
   #desk .stage{position:absolute!important;inset:0!important;padding:0!important;overflow:visible!important}
-  #desk .stage .leftcol{position:absolute!important;left:18px!important;top:54px!important;right:326px!important;bottom:68px!important;width:auto!important;height:auto!important;transform:none!important;zoom:1!important;margin:0!important;scale:none!important;translate:none!important;rotate:none!important}
+  #desk .stage .leftcol{position:absolute!important;left:18px!important;top:54px!important;right:344px!important;bottom:68px!important;width:auto!important;height:auto!important;transform:none!important;zoom:1!important;margin:0!important;scale:none!important;translate:none!important;rotate:none!important}
   #desk .stage .leftcol .hz.ltop{position:absolute!important;left:0!important;top:0!important;right:0!important;width:auto!important;height:calc(100% - 576px - var(--hcut,0px))!important;min-height:190px!important;transform:none!important;margin:0!important;zoom:1!important}
   /* 위 배너 */
   .sy-hero{--syf:var(--syb);position:absolute;inset:0;border-radius:20px;background:radial-gradient(120% 140% at 20% 0%,#F6F9F1 0%,#EEF5EC 55%,#E7F1EA 100%);border:1px solid #DCE9E1;box-shadow:0 10px 26px rgba(30,70,60,.06),inset 0 1px 0 #fff;overflow:visible;font-family:var(--syf);color:var(--sy-ink)}
@@ -5253,7 +5253,7 @@ function syLayout() {
   #desk #winlayer .passwin .barcode svg rect{fill:#1E2A27!important}
   #desk #winlayer .passwin .barcode span{font:800 8px var(--syf)!important;letter-spacing:.1em!important;color:#1E2A27!important}
   /* 오른쪽 : SPEC SHEET */
-  #desk .stage .spec{display:block!important;position:absolute!important;right:19px!important;left:auto!important;top:auto!important;bottom:122px!important;width:272px!important;height:auto!important;margin:0!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1px solid #DCEAE4!important;box-shadow:0 10px 24px rgba(30,70,60,.07)!important;overflow:hidden!important;transform:none!important;font-family:var(--syf)!important;z-index:1}
+  #desk .stage .spec{display:block!important;position:absolute!important;right:19px!important;left:auto!important;top:auto!important;bottom:100px!important;width:290px!important;height:auto!important;margin:0!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1px solid #DCEAE4!important;box-shadow:0 10px 24px rgba(30,70,60,.07)!important;overflow:hidden!important;transform:none!important;font-family:var(--syf)!important;z-index:1}
   #desk .spec .sp-h{position:relative!important;padding:13px 14px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid #E6EEEA!important;background:none!important}
   #desk .spec .sp-h small{display:block!important;font:800 5.5px var(--syf)!important;letter-spacing:.2em!important;color:#8A9894!important;margin:0 0 4px!important}
   #desk .spec .sp-h b{display:block!important;font:900 16px/1 var(--syf)!important;letter-spacing:-.01em!important;color:#121A18!important;background:none!important;-webkit-text-fill-color:currentColor!important}
