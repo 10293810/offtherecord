@@ -967,7 +967,7 @@ Object.assign(P, {
   syplus: '<path d="M12 5v14M5 12h14"/>'
 });
 const GRID_APPS = APPS.concat(EXTRA_APPS, [{ id: 'notice', name: 'Notice', icon: 'bell', t: 'soft' }],
-  (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 72);
+  (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 60);
 // D-DAY 바로 옆으로 : Profile · List · Linked · OOC · Dopamine · Prompt (나머지는 한 칸씩 뒤로)
 { const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt', 'links'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
   mv.forEach(a => GRID_APPS.splice(GRID_APPS.indexOf(a), 1)); GRID_APPS.splice(GRID_APPS.findIndex(a => a.id === 'dday') + 1, 0, ...mv); }
@@ -7405,4 +7405,11 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 (() => { const st = document.createElement('style'); st.textContent = `
 #winlayer *,#winlayer .win{scrollbar-width:none!important;-ms-overflow-style:none!important}
 #winlayer *::-webkit-scrollbar,#winlayer .win::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+`; document.head.appendChild(st); })();
+
+/* ---------- 아이콘 판 10 × 6 : 아이콘 55 (조금 크게) · 이름 글씨는 그대로 ---------- */
+(() => { const st = document.createElement('style'); st.textContent = `
+#desk .stage .leftcol .apps{grid-template-columns:repeat(10,minmax(0,1fr))!important}
+#desk .apps .app-ic.tilebox{width:calc(55px * var(--sy-ts,1))!important;height:calc(55px * var(--sy-ts,1))!important;border-radius:calc(12.6px * var(--sy-ts,1))!important}
+#desk .apps .app-ic.tilebox svg{width:calc(20.6px * var(--sy-ts,1))!important;height:calc(20.6px * var(--sy-ts,1))!important}
 `; document.head.appendChild(st); })();
