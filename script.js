@@ -7424,3 +7424,5 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 (() => { const st = document.createElement('style'); st.textContent = `.fl-th .fl-tt > b{font-size:16px!important}`; document.head.appendChild(st); })();
 /* 東京青藍大学 학년 글씨도 ARCH 직급 · FRONTLINE 팀 이름과 같은 크기 (16) */
 (() => { const st = document.createElement('style'); st.textContent = `.sr-yh b.sr-yt{font-size:16px!important}`; document.head.appendChild(st); })();
+/* ARCH 등급 글씨(S-CLASS 등)도 東京青藍大学 · FRONTLINE 옆 숫자와 같은 크기 (9) */
+(() => { const st = document.createElement('style'); st.textContent = `.rs-blk .rs-sec > span{font-size:9px!important}`; document.head.appendChild(st); })();
