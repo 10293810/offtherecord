@@ -7419,3 +7419,6 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 #desk #winlayer .passwin .pbar{height:6px!important;background:var(--pg-track)!important;box-shadow:inset 0 0 0 1px rgba(76,205,180,.12)!important;overflow:hidden!important}
 #desk #winlayer .passwin .pbar i{height:100%!important;background:var(--pg-fill)!important;box-shadow:none!important}
 `; document.head.appendChild(st); })();
+
+/* FRONTLINE 팀 이름 글씨만 조금 크게 */
+(() => { const st = document.createElement('style'); st.textContent = `.fl-th .fl-tt > b{font-size:14px!important}`; document.head.appendChild(st); })();
