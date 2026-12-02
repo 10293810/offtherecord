@@ -5253,7 +5253,7 @@ function syLayout() {
   #desk #winlayer .passwin .barcode svg rect{fill:#1E2A27!important}
   #desk #winlayer .passwin .barcode span{font:800 8px var(--syf)!important;letter-spacing:.1em!important;color:#1E2A27!important}
   /* 오른쪽 : SPEC SHEET */
-  #desk .stage .spec{display:block!important;position:absolute!important;right:19px!important;left:auto!important;top:auto!important;bottom:68px!important;width:285px!important;height:auto!important;margin:0!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1px solid #DCEAE4!important;box-shadow:0 10px 24px rgba(30,70,60,.07)!important;overflow:hidden!important;transform:none!important;font-family:var(--syf)!important;z-index:1}
+  #desk .stage .spec{display:block!important;position:absolute!important;right:19px!important;left:auto!important;top:auto!important;bottom:104px!important;width:285px!important;height:auto!important;margin:0!important;padding:0!important;border-radius:12px!important;background:#fff!important;border:1px solid #DCEAE4!important;box-shadow:0 10px 24px rgba(30,70,60,.07)!important;overflow:hidden!important;transform:none!important;font-family:var(--syf)!important;z-index:1}
   #desk .spec .sp-h{position:relative!important;padding:13px 14px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid #E6EEEA!important;background:none!important}
   #desk .spec .sp-h small{display:block!important;font:800 5.5px var(--syf)!important;letter-spacing:.2em!important;color:#8A9894!important;margin:0 0 4px!important}
   #desk .spec .sp-h b{display:block!important;font:900 16px/1 var(--syf)!important;letter-spacing:-.01em!important;color:#121A18!important;background:none!important;-webkit-text-fill-color:currentColor!important}
@@ -7410,4 +7410,12 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 /* ---------- 아이콘 판 10 × 6 : 예전 10 × 6 때와 똑같이 (아이콘 50 · 칸 62 · 양옆 여백 29.3 · 사이 고르게) ---------- */
 (() => { const st = document.createElement('style'); st.textContent = `
 #desk .stage .leftcol .apps{left:29.3px!important;right:29.3px!important;grid-template-columns:repeat(10,calc(62px * var(--sy-ts,1)))!important;justify-content:space-between!important}
+`; document.head.appendChild(st); })();
+
+/* ---------- 디데이 창 게이지 : 연한 민트 바탕 + 또렷한 민트 채움 (색 바꾸기에 안 걸리게 변수로) ---------- */
+(() => { const R = document.documentElement.style;
+  R.setProperty('--pg-track', 'rgb(228, 245, 241)'); R.setProperty('--pg-fill', 'linear-gradient(90deg, rgb(126, 226, 206), rgb(76, 205, 180))');
+  const st = document.createElement('style'); st.textContent = `
+#desk #winlayer .passwin .pbar{height:6px!important;background:var(--pg-track)!important;box-shadow:inset 0 0 0 1px rgba(76,205,180,.12)!important;overflow:hidden!important}
+#desk #winlayer .passwin .pbar i{height:100%!important;background:var(--pg-fill)!important;box-shadow:none!important}
 `; document.head.appendChild(st); })();
