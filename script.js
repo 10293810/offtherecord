@@ -7422,3 +7422,5 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 
 /* FRONTLINE 팀 이름 글씨만 조금 크게 */
 (() => { const st = document.createElement('style'); st.textContent = `.fl-th .fl-tt > b{font-size:16px!important}`; document.head.appendChild(st); })();
+/* 東京青藍大学 학년 글씨도 ARCH 직급 · FRONTLINE 팀 이름과 같은 크기 (16) */
+(() => { const st = document.createElement('style'); st.textContent = `.sr-yh b.sr-yt{font-size:16px!important}`; document.head.appendChild(st); })();
