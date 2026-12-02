@@ -969,7 +969,7 @@ Object.assign(P, {
 const GRID_APPS = APPS.concat(EXTRA_APPS, [{ id: 'notice', name: 'Notice', icon: 'bell', t: 'soft' }],
   (S.extraApps || []).map(x => ({ id: 'x-' + x.id, name: x.name, icon: x.icon || x.id, t: x.color || EXTRA_T[x.id] || 'soft' }))).slice(0, 60);
 // D-DAY 바로 옆으로 : Profile · List · Linked · OOC · Dopamine · Prompt (나머지는 한 칸씩 뒤로)
-{ const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt', 'links'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
+{ const FRONT = ['x-about', 'x-list', 'x-linked', 'x-ooc', 'x-dopamine', 'x-prompt', 'links', 'x-letters', 'x-gallery'], mv = FRONT.map(id => GRID_APPS.find(a => a.id === id)).filter(Boolean);
   mv.forEach(a => GRID_APPS.splice(GRID_APPS.indexOf(a), 1)); GRID_APPS.splice(GRID_APPS.findIndex(a => a.id === 'dday') + 1, 0, ...mv); }
 $('.apps').innerHTML = GRID_APPS.map((a, i) => appHTML(a, i)).join('');
 $('#launcher').innerHTML = `<h6>APPLICATIONS · ${GRID_APPS.length}</h6><div class="lgrid">${GRID_APPS.map((a, i) => appHTML(a, i)).join('')}</div>`;
