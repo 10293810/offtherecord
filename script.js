@@ -7407,9 +7407,7 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 #winlayer *::-webkit-scrollbar,#winlayer .win::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 `; document.head.appendChild(st); })();
 
-/* ---------- 아이콘 판 10 × 6 : 아이콘 55 (조금 크게) · 이름 글씨는 그대로 ---------- */
+/* ---------- 아이콘 판 10 × 6 : 예전 10 × 6 때와 똑같이 (아이콘 50 · 칸 62 · 양옆 여백 29.3 · 사이 고르게) ---------- */
 (() => { const st = document.createElement('style'); st.textContent = `
-#desk .stage .leftcol .apps{grid-template-columns:repeat(10,minmax(0,1fr))!important}
-#desk .apps .app-ic.tilebox{width:calc(55px * var(--sy-ts,1))!important;height:calc(55px * var(--sy-ts,1))!important;border-radius:calc(12.6px * var(--sy-ts,1))!important}
-#desk .apps .app-ic.tilebox svg{width:calc(20.6px * var(--sy-ts,1))!important;height:calc(20.6px * var(--sy-ts,1))!important}
+#desk .stage .leftcol .apps{left:29.3px!important;right:29.3px!important;grid-template-columns:repeat(10,calc(62px * var(--sy-ts,1)))!important;justify-content:space-between!important}
 `; document.head.appendChild(st); })();
