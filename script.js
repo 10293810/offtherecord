@@ -7421,4 +7421,4 @@ html body #winlayer .dz-banner .ph,html body #winlayer .dz-banner .ph.is-empty,h
 `; document.head.appendChild(st); })();
 
 /* FRONTLINE 팀 이름 글씨만 조금 크게 */
-(() => { const st = document.createElement('style'); st.textContent = `.fl-th .fl-tt > b{font-size:14px!important}`; document.head.appendChild(st); })();
+(() => { const st = document.createElement('style'); st.textContent = `.fl-th .fl-tt > b{font-size:16px!important}`; document.head.appendChild(st); })();
