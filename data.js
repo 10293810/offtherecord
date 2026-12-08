@@ -1,5 +1,5 @@
 /* =========================================================
-   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:29:57)
+   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:30:26)
    - 홈페이지 주소 끝에 ?owner 를 붙여 들어가면 ✎ EDIT 로 바로 고칠 수 있어요.
    - 사진은 media/ 폴더에 있어요.
    ========================================================= */
@@ -4452,7 +4452,7 @@ const SITE = {
 
   // 화면에서 직접 바꾼 글자 (원래 글자 → 바꾼 글자)
   "textOverrides": {
-    "프롬프트를 적어요": "girl, bangs, black brown hair, long hair, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
+    "프롬프트를 적어요": "1 woman, bangs, milk brown hair, long hair, half-up hairstyle, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
   },
 
   // 사진 위치 · 크기 (사진 자리에서 조절)
