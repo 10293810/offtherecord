@@ -1,5 +1,5 @@
 /* =========================================================
-   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:30:26)
+   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:31:15)
    - 홈페이지 주소 끝에 ?owner 를 붙여 들어가면 ✎ EDIT 로 바로 고칠 수 있어요.
    - 사진은 media/ 폴더에 있어요.
    ========================================================= */
@@ -3168,11 +3168,11 @@ const SITE = {
             "prompts": [
               {
                 "title": "기본 외형",
-                "text": "프롬프트를 적어요"
+                "text": "girl, pale skin, black hair, bobbed hair, bangs, light blue eyes. tareme, big round eyes. 0.2::tsurime::, cute, lovely, 0.3::shy::, beautiful woman, small breast, small and slender build, beautiful woman, Thin round glasses, cheek"
               },
               {
                 "title": "의상",
-                "text": "프롬프트를 적어요"
+                "text": "."
               }
             ],
             "gallery": [
