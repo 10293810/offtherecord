@@ -1,5 +1,5 @@
 /* =========================================================
-   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:12:14)
+   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:29:57)
    - 홈페이지 주소 끝에 ?owner 를 붙여 들어가면 ✎ EDIT 로 바로 고칠 수 있어요.
    - 사진은 media/ 폴더에 있어요.
    ========================================================= */
@@ -600,7 +600,7 @@ const SITE = {
         {
           "tag": "TWIST",
           "t": "예시 폴더 ① 숨겨 둔 비밀",
-          "d": "1번부터 순서대로 이어지는 OOC — 내용을 바꿔서 쓰면 돼요",
+          "d": "",
           "steps": [
             "(( 1단계 : 여기에 이어지는 OOC 내용 ))",
             "(( 2단계 : 여기에 이어지는 OOC 내용 ))",
@@ -2260,7 +2260,7 @@ const SITE = {
             "prompts": [
               {
                 "title": "기본 외형",
-                "text": "프롬프트를 적어요"
+                "text": "girl, bangs, black brown hair, long hair, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
               },
               {
                 "title": "의상",
@@ -2544,7 +2544,7 @@ const SITE = {
             "prompts": [
               {
                 "title": "기본 외형",
-                "text": "프롬프트를 적어요"
+                "text": "1 woman, bangs, milk brown hair, long hair, half-up hairstyle, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
               }
             ],
             "gallery": [
@@ -4451,7 +4451,9 @@ const SITE = {
   ],
 
   // 화면에서 직접 바꾼 글자 (원래 글자 → 바꾼 글자)
-  "textOverrides": {},
+  "textOverrides": {
+    "프롬프트를 적어요": "girl, bangs, black brown hair, long hair, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
+  },
 
   // 사진 위치 · 크기 (사진 자리에서 조절)
   "imgPos": {
