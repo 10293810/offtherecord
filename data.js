@@ -4451,9 +4451,7 @@ const SITE = {
   ],
 
   // 화면에서 직접 바꾼 글자 (원래 글자 → 바꾼 글자)
-  "textOverrides": {
-    "프롬프트를 적어요": "1 woman, bangs, milk brown hair, long hair, half-up hairstyle, brown eyes, big round eyes, tareme, cute, lovely, small breast, small and slender build, beautiful woman"
-  },
+  "textOverrides": {},
 
   // 사진 위치 · 크기 (사진 자리에서 조절)
   "imgPos": {

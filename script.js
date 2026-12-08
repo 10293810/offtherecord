@@ -5503,6 +5503,7 @@ function syTheme() {
    ✎ EDIT 에서 아무 글자나 눌러 바꾸면 { 원래 글자: 바꾼 글자 } 로 저장돼서 모두에게 똑같이 보여요 */
 const TOV = (RAW.textOverrides && typeof RAW.textOverrides === 'object' && !Array.isArray(RAW.textOverrides)) ? RAW.textOverrides : {};
 RAW.textOverrides = TOV;
+delete TOV['프롬프트를 적어요'];   // 예전에 실수로 생긴 '모든 프롬프트 칸 같이 바꾸기' 지우기 (각 캐릭터 프롬프트는 그대로)
 const tovSkip = n => { const p = n.parentElement; return !p || !!p.closest('script,style,textarea,input,select,.sye,.sye-ebar,.sye-tbox,.sye-pop'); };
 const tovApply = root => {
   if (!root || !Object.keys(TOV).length) return;
@@ -5924,6 +5925,9 @@ html.sye-editing .sye-t.on{background:rgba(127,214,176,.4);outline:2px solid #3F
     if (!e.target.closest('#desk,#winlayer,#launcher') || e.target.closest('form,.sye-fm,.sye-t,.sye,.sye-ebar,.sye-pop,.sye-tbox,input,textarea,select,[data-slot],.cx-add,.cd-tags .ed,.tk-row,.tk-me,.tkroom .chat-list,.tkroom .chat-head')) return;
     const hit = textAt(e.clientX, e.clientY);
     if (!hit) { if (ev === 'pointerdown' && k2 != null) close2('ok'); return; }
+    // 이 글자가 data.js 칸에 묶인 글자(.sye-t)면 '같은 글자 다 같이 바꾸기' 말고 그 칸만 고치는 창으로 (프롬프트처럼 같은 글자가 여러 칸에 있을 때 다른 칸까지 바뀌지 않게)
+    const bound = hit.n.parentElement && hit.n.parentElement.closest('.sye-t');
+    if (bound) { e.stopPropagation(); e.preventDefault(); if (ev === 'click') openBox(bound); return; }
     const t = hit.n.textContent.trim(); if (t.length > 300) return;
     e.stopPropagation(); e.preventDefault(); if (ev === 'click') open2(t, hit.rr);
   }, true));
