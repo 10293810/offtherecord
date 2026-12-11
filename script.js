@@ -3089,7 +3089,8 @@ const SB = (() => {
 /* ---------- 6×4 새 칸 창 ---------- */
 function openExtra(key) {
   const X = (S.extraApps || []).find(x => x.id === key); if (!X) return;
-  if (X.url) { window.open(X.url, '_blank', 'noopener'); return; }   // 주소(url)가 있는 아이콘은 그 페이지를 새 탭으로 열어요 (Diary → 사진 일기장)
+  if (X.id === 'diary' && window.openDiary) return window.openDiary(X, openWin, wins);   // Diary 아이콘 → 사진 일기 창 (diary.js)
+  if (X.url) { window.open(X.url, '_blank', 'noopener'); return; }   // 주소(url)가 있는 아이콘은 그 페이지를 새 탭으로 열어요
   if (['about', 'inventory', 'linked'].includes(X.type)) return openDossier(X);
   if (X.type === 'dopa') return openDopa(X);
   if (X.type === 'ooc' || X.type === 'prompt') return openRoom(X);
