@@ -814,6 +814,7 @@ const SITE = {
       "id": "diary",
       "name": "Diary",
       "type": "list",
+      "url": "https://claude.ai/artifact/8FqJBkvUzoogqFMbvMkf1g",
       "rows": [
         [
           "일기 1",

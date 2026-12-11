@@ -3089,6 +3089,7 @@ const SB = (() => {
 /* ---------- 6×4 새 칸 창 ---------- */
 function openExtra(key) {
   const X = (S.extraApps || []).find(x => x.id === key); if (!X) return;
+  if (X.url) { window.open(X.url, '_blank', 'noopener'); return; }   // 주소(url)가 있는 아이콘은 그 페이지를 새 탭으로 열어요 (Diary → 사진 일기장)
   if (['about', 'inventory', 'linked'].includes(X.type)) return openDossier(X);
   if (X.type === 'dopa') return openDopa(X);
   if (X.type === 'ooc' || X.type === 'prompt') return openRoom(X);
