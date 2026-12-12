@@ -52,20 +52,20 @@
 :where(.dk) *{box-sizing:border-box;min-width:0}
 :where(.dk) button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none}
 :where(.dk) :is(input,textarea){font:inherit;color:inherit}
-.dk-view{flex:1 1 auto;display:flex;flex-direction:column;background:#EEF0F3;background-image:radial-gradient(circle,rgba(43,47,54,.08) 1px,transparent 1.3px);background-size:16px 16px;border-right:1px solid #E3E6EB}
-.dk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 0;flex-wrap:wrap}
-.dk-nav{display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.dk-nav button{width:32px;height:32px;border-radius:50%;font-size:15px;font-weight:800;color:#5E6570}
-.dk-nav button:disabled{opacity:.3;cursor:default}
-.dk-nav b{min-width:92px;text-align:center;font-size:13px;font-weight:800}
-.dk-seg{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.dk-seg button{height:32px;padding:0 13px;border-radius:999px;font-size:12px;font-weight:800;color:#8A8F99}
-.dk-seg button.on{background:#2E3138;color:#fff}
+.dk-view{flex:1 1 auto;display:flex;flex-direction:column;position:relative;background:#EEEFF2;background-image:radial-gradient(38% 34% at 22% 14%,rgba(92,214,190,.2),transparent 70%),radial-gradient(32% 30% at 86% 74%,rgba(92,214,190,.14),transparent 70%),radial-gradient(circle,rgba(14,15,18,.09) 1px,transparent 1.4px);background-size:auto,auto,16px 16px}
+.dk-cross{position:absolute;width:18px;height:18px;pointer-events:none;opacity:.35}
+.dk-cross::before,.dk-cross::after{content:"";position:absolute;background:#16202A}.dk-cross::before{left:8.5px;top:0;width:1px;height:18px}.dk-cross::after{top:8.5px;left:0;height:1px;width:18px}
+.dk-vtx{position:absolute;right:8px;bottom:22px;writing-mode:vertical-rl;font-size:9.5px;font-weight:700;color:#8B919A;letter-spacing:.02em;pointer-events:none}
+.dk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 0;flex-wrap:wrap;position:relative;z-index:3}
+.dk-gp{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 12px 28px -18px rgba(14,15,18,.4);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.dk-gp button{height:32px;min-width:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;color:#6A7079;white-space:nowrap}
+.dk-gp button.on{background:#16202A;color:#fff}
+.dk-gp button:disabled{opacity:.3;cursor:default}
+.dk-gp b{min-width:96px;text-align:center;font-size:12.5px;font-weight:900;letter-spacing:-.04em}
+.dk-gp i{width:1px;height:16px;background:rgba(14,15,18,.1);margin:0 2px}
 .dk-stage{flex:1 1 auto;display:grid;place-items:center;padding:12px;min-height:0;position:relative}
-.dk-acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 14px 14px}
-.dk-acts button{height:38px;padding:0 15px;border-radius:12px;background:#fff;font-size:12.5px;font-weight:800;color:#3A3E46;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.dk-acts button.main{background:#2E3138;color:#fff}
-.dk-acts button.mint{background:#99EEDD;color:#1F3A35}
+.dk-acts{display:flex;justify-content:center;padding:0 14px 16px;position:relative;z-index:3}
+.dk-acts .dk-gp button.mint{background:#99EEDD;color:#16202A}
 /* 다이어리 종이 */
 .dk-page{position:relative;width:var(--pw,420px);aspect-ratio:3/4;background:#FFFEFB;border-radius:4px 14px 14px 4px;box-shadow:0 2px 0 #E9E6DF,0 4px 0 #F6F4EF,0 6px 0 #E9E6DF,0 30px 50px -24px rgba(40,50,60,.45);overflow:hidden;--u:calc(var(--pw,420px)/100);user-select:none;-webkit-user-select:none}
 .dk-page.dk-edit{touch-action:none}
@@ -88,11 +88,11 @@
 .dk-items{position:absolute;inset:0;z-index:2}
 .dk-it{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
 .dk-edit .dk-it{cursor:grab;touch-action:none}
-.dk-it.sel{outline:1.5px dashed #309181;outline-offset:calc(var(--u)*1)}
+.dk-it.dk-on{outline:1.5px dashed #309181;outline-offset:calc(var(--u)*1)}
 .dk-pol{background:#fff;padding:calc(var(--u)*2) calc(var(--u)*2) 0;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2.4) rgba(40,50,60,.22);cursor:zoom-in}
 .dk-pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#EEF0F3;pointer-events:none}
 .dk-pol p{margin:0;min-height:calc(var(--u)*7);padding:calc(var(--u)*1.2) calc(var(--u)*.6) calc(var(--u)*1.6);font-family:'Gaegu',cursive;font-size:calc(var(--u)*3.6);line-height:1.15;color:#3A3E46;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
-.dk-pol.sq{padding-bottom:calc(var(--u)*2)}.dk-pol.sq p{display:none}
+.dk-pol.dk-sq{padding-bottom:calc(var(--u)*2)}.dk-pol.dk-sq p{display:none}
 .dk-emo{line-height:1;filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.6) rgba(40,50,60,.25))}
 .dk-tape{height:calc(var(--u)*5.2);clip-path:polygon(0 8%,3% 0,6% 10%,9% 0,100% 0,97% 12%,100% 25%,97% 38%,100% 50%,97% 62%,100% 75%,97% 88%,100% 100%,9% 100%,6% 90%,3% 100%,0 92%,3% 80%,0 66%,3% 52%,0 38%,3% 24%)}
 .dk-txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.25}
@@ -102,58 +102,67 @@
 .dk-h{position:absolute;width:30px;height:30px;border-radius:50%;background:#2E3138;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:5;touch-action:none;transform:translate(-50%,-50%)}
 .dk-h.rot{background:#99EEDD;color:#1F3A35;cursor:nwse-resize}
 .dk-empty{position:absolute;left:12%;right:12%;top:56%;transform:translateY(-50%);text-align:center;font-family:'Gaegu',cursive;color:#B4B9C2;font-size:calc(var(--u)*5);line-height:1.3;z-index:1;pointer-events:none}
-/* 도구 */
-.dk-side{flex:0 0 340px;display:flex;flex-direction:column;background:#fff;min-height:0}
-.dk-tabs{display:flex;gap:2px;padding:12px 12px 0;overflow-x:auto}
-.dk-tabs button{flex:1 0 auto;height:36px;padding:0 11px;border-radius:10px;font-size:12.5px;font-weight:800;color:#8A8F99}
-.dk-tabs button.on{background:#ECEEF2;color:#2E3138}
-.dk-pane{flex:1 1 auto;overflow:auto;padding:14px 16px 18px}
-.dk-h3{font-size:12px;font-weight:800;color:#9AA0AA;margin:16px 0 8px;letter-spacing:.02em}
-.dk-h3:first-child{margin-top:0}
-.dk-in{width:100%;border:1px solid #E1E4EA;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:600;background:#fff;outline:none}
-.dk-in:focus{border-color:#99EEDD;box-shadow:0 0 0 3px rgba(153,238,221,.35)}
+/* 도구 (PairShot 에디터 느낌) */
+.dk-side{flex:0 0 360px;display:flex;flex-direction:column;min-height:0;background:#EEEFF2;background-image:radial-gradient(70% 30% at 0% 0%,rgba(92,214,190,.18),transparent 70%),radial-gradient(60% 26% at 100% 60%,rgba(92,214,190,.1),transparent 70%),radial-gradient(circle,rgba(14,15,18,.09) 1px,transparent 1.4px);background-size:auto,auto,16px 16px;box-shadow:8px 0 40px -24px rgba(14,15,18,.3);position:relative;z-index:2;letter-spacing:-.03em}
+.dk-pane{flex:1 1 auto;overflow:auto;padding:14px 14px 18px}
+.dk-chiprow{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 4px 0 13px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 0 1px rgba(14,15,18,.08);font-size:10.5px;font-weight:700;color:#6A7079}
+.dk-chiprow span{display:flex;align-items:center;gap:7px}.dk-chiprow span::before{content:"";width:6px;height:6px;border-radius:50%;background:#5CD6BE;box-shadow:0 0 0 3px rgba(92,214,190,.25)}
+.dk-chiprow b{height:28px;padding:0 11px;border-radius:999px;background:#16202A;color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:900}
+.dk-etitle{margin:18px 4px 0;font-size:21px;font-weight:900;letter-spacing:-.06em}
+.dk-etitle em{font-style:normal;background:#16202A;color:#fff;padding:1px 6px;border-radius:4px}
+.dk-ruler{height:11px;margin:12px 2px 14px;opacity:.45;background:repeating-linear-gradient(90deg,#8B919A 0 1px,transparent 1px 8px) bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#16202A 0 1px,transparent 1px 40px) bottom/100% 10px no-repeat}
+.dk-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 0 1px rgba(14,15,18,.08)}
+.dk-tabs button{height:38px;border-radius:999px;font-size:12px;font-weight:800;color:#6A7079}
+.dk-tabs button.on{background:#16202A;color:#fff;box-shadow:0 8px 16px -10px rgba(14,15,18,.7)}
+.dk-cards{counter-reset:dkn}
+.dk-pc{margin-top:12px;padding:15px 15px 16px;border-radius:22px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 1px 0 #fff,0 22px 44px -32px rgba(14,15,18,.4);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);counter-increment:dkn}
+.dk-pc.mintc{background:rgba(234,250,246,.75)}
+.dk-pct{display:flex;align-items:center;gap:6px;padding-bottom:11px;font-size:13.5px;font-weight:900;letter-spacing:-.05em}
+.dk-pct::before{content:"✦";color:#309181;font-size:14px}
+.dk-pct::after{content:"№ " counter(dkn,decimal-leading-zero);margin-left:auto;font-size:10.5px;font-weight:800;color:#8B919A;letter-spacing:0}
+.dk-lab{display:block;font-size:11.5px;font-weight:800;margin:10px 0 6px}.dk-lab:first-of-type{margin-top:0}
+.dk-in{width:100%;border:0;border-radius:14px;padding:10px 13px;font-size:16px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1px rgba(14,15,18,.08);outline:none}
+.dk-in:focus{box-shadow:inset 0 0 0 1.5px #5CD6BE}
 textarea.dk-in{min-height:84px;resize:vertical;line-height:1.5}
-.dk-chips{display:flex;flex-wrap:wrap;gap:6px}
-.dk-chip{height:36px;padding:0 12px;border-radius:12px;background:#ECEEF2!important;font-size:12.5px;font-weight:700;color:#3A3E46;display:inline-flex;align-items:center;gap:6px}
-.dk-chip.on{background:#2E3138!important;color:#fff}
-.dk-we2 button{width:42px;height:42px;border-radius:12px;background:#F2F4F7!important;font-size:21px}
-.dk-we2 button.on{background:#99EEDD!important}
-.dk-big{width:100%;height:46px;border-radius:14px;background:#2E3138!important;color:#fff;font-size:13.5px;font-weight:800;margin-top:4px}
-.dk-big.mint{background:#99EEDD!important;color:#1F3A35}
-.dk-big.line{background:#F2F4F7!important;color:#3A3E46}
+.dk-seg{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:22px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(14,15,18,.08)}
+.dk-seg button{flex:1 0 auto;height:36px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800;color:#3A3E46}
+.dk-seg button.on{background:#16202A;color:#fff;box-shadow:0 8px 16px -10px rgba(14,15,18,.7)}
+.dk-we2 button{font-size:20px}
+.dk-big{width:100%;height:46px;border-radius:999px;background:#16202A;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 14px 26px -14px rgba(14,15,18,.7)}
+.dk-big.mint{background:#99EEDD;color:#16202A;box-shadow:0 14px 26px -16px rgba(48,145,129,.6)}
+.dk-big.line{background:rgba(255,255,255,.8);color:#3A3E46;box-shadow:inset 0 0 0 1px rgba(14,15,18,.1)}
 .dk-big:disabled{opacity:.55}
-.dk-tip{margin:10px 0 0;font-size:12px;line-height:1.5;color:#9AA0AA}
-.dk-eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px}
-.dk-eg button{height:44px;border-radius:10px;font-size:25px}
-.dk-eg button:hover{background:#F2F4F7}
+.dk-tip{display:flex;gap:5px;margin:11px 2px 0;font-size:11.5px;line-height:1.5;color:#6A7079}
+.dk-tip b{color:#16202A}
+.dk-eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:2px;margin-top:10px}
+.dk-eg button{height:42px;border-radius:12px;font-size:24px}
+.dk-eg button:hover{background:#fff}
 .dk-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.dk-tg button{height:46px;border-radius:12px;background:#F7F8FA!important;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:12.5px;font-weight:700;color:#3A3E46}
-.dk-tg button i{flex:1;height:18px;clip-path:polygon(0 10%,4% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,4% 100%,0 90%,4% 70%,0 50%,4% 30%)}
-.dk-inks{display:flex;gap:8px}
+.dk-tg button{height:44px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(14,15,18,.08);display:flex;align-items:center;gap:10px;padding:0 10px;font-size:12px;font-weight:800;color:#3A3E46}
+.dk-tg button i{flex:1;height:16px;clip-path:polygon(0 10%,4% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,4% 100%,0 90%,4% 70%,0 50%,4% 30%)}
+.dk-inks{display:flex;gap:9px;padding:2px}
 .dk-inks button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-.dk-inks button.on{outline:2px solid #2E3138;outline-offset:2px}
-.dk-sel{margin:-2px 0 14px;padding:12px;border-radius:14px;background:#F3FBF8;border:1px solid #D2F2EA}
-.dk-sel b{display:block;font-size:12.5px;font-weight:800;margin-bottom:8px;color:#1F3A35}
-.dk-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700;color:#5E6570}
-.dk-row input[type=range]{flex:1;accent-color:#5CD6BE}
-.dk-mini{height:32px;padding:0 11px;border-radius:10px;background:#fff!important;font-size:12px;font-weight:700;color:#3A3E46;box-shadow:inset 0 0 0 1px #E1E4EA}
+.dk-inks button.on{outline:2px solid #16202A;outline-offset:2px}
+.dk-row{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;font-weight:800;color:#16202A}
+.dk-row input[type=range]{flex:1;accent-color:#16202A}
+.dk-mini{height:30px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.85);font-size:11.5px;font-weight:700;color:#6A7079;box-shadow:inset 0 0 0 1px rgba(14,15,18,.08)}
 .dk-mini.del{color:#D2546E}
-.dk-list{display:grid;gap:6px}
-.dk-li{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:12px;background:#F7F8FA!important}
-.dk-li.on{background:#ECEEF2!important;box-shadow:inset 0 0 0 1.5px #2E3138}
-.dk-li b{font-family:'Gaegu',cursive;font-size:20px;font-weight:700;line-height:1;min-width:52px}
-.dk-li span{flex:1;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-li small{font-size:11px;color:#9AA0AA}
-.dk-foot{padding:12px 16px 14px;border-top:1px solid #EEF0F3;display:flex;gap:8px;align-items:center}
-.dk-foot .dk-big{margin:0}
-.dk-foot em{font-style:normal;font-size:11.5px;color:#D2546E;font-weight:700;flex:none}
+.dk-minis{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.dk-list{display:grid;gap:8px}
+.dk-li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px 9px 9px;border-radius:16px;background:rgba(255,255,255,.45);border:1.5px dashed rgba(14,15,18,.2)}
+.dk-li.on{border:1.5px solid #16202A;background:rgba(255,255,255,.75)}
+.dk-li b{font-family:'Gaegu',cursive;font-size:21px;font-weight:700;line-height:1}
+.dk-li span{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-li small{height:22px;padding:0 9px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(14,15,18,.14);color:#8B919A;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap}
+.dk-foot{padding:12px 14px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dk-foot em{width:100%;font-style:normal;font-size:11.5px;color:#D2546E;font-weight:700;text-align:center}
 .dk-foot em:empty{display:none}
 .dk-lb{position:fixed;inset:0;z-index:99990;background:rgba(11,16,21,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
 .dk-lb.on{display:flex}
 .dk-lb img{max-width:100%;max-height:80vh;border-radius:6px}
 .dk-lb p{margin:0;color:#fff;font:400 22px 'Gaegu',cursive;text-align:center;white-space:pre-wrap}
 .dk-lb button{position:absolute;top:16px;right:16px;height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#2E3138;font:800 12px 'Pretendard',sans-serif;cursor:pointer}
-@media (max-width:720px){.dk{flex-direction:column;overflow:auto}.dk-view{flex:none;border-right:0;border-bottom:1px solid #E3E6EB}.dk-stage{flex:none}.dk-side{flex:none}.dk-pane{overflow:visible}}
+@media (max-width:720px){.dk{flex-direction:column;overflow:auto}.dk-view{flex:none;order:-1}.dk-stage{flex:none}.dk-side{flex:none;box-shadow:none}.dk-pane{overflow:visible}.dk-vtx,.dk-cross{display:none}}
 `;
   if (!document.getElementById('dk-css')) document.head.appendChild(st);
 
@@ -194,8 +203,8 @@ textarea.dk-in{min-height:84px;resize:vertical;line-height:1.5}
   /* ---------- 그리기 ---------- */
   const itemHTML = it => {
     const pos = `left:${it.x}%;top:${it.y}%;--r:${it.r || 0}deg;z-index:${it.z || 1};`;
-    const sel = S.edit && S.sel === it.id ? ' sel' : '';
-    if (it.t === 'photo') return `<div class="dk-it dk-pol${it.cap ? '' : ' sq'}${sel}" data-id="${it.id}" style="${pos}width:${it.w}%">${imgTag(it)}<p>${E(it.cap || '')}</p></div>`;
+    const sel = S.edit && S.sel === it.id ? ' dk-on' : '';
+    if (it.t === 'photo') return `<div class="dk-it dk-pol${it.cap ? '' : ' dk-sq'}${sel}" data-id="${it.id}" style="${pos}width:${it.w}%">${imgTag(it)}<p>${E(it.cap || '')}</p></div>`;
     if (it.t === 'emo') return `<div class="dk-it dk-emo${sel}" data-id="${it.id}" style="${pos}font-size:calc(var(--u)*${it.s})">${E(it.v)}</div>`;
     if (it.t === 'tape') return `<div class="dk-it dk-tape${sel}" data-id="${it.id}" style="${pos}width:${it.w}%;background:${TAPE[it.c] || TAPE.mint}"></div>`;
     if (it.t === 'text') return `<div class="dk-it dk-txt dk-s-${E(it.st || 'plain')}${sel}" data-id="${it.id}" style="${pos}width:${it.w}%;font-family:${FONT[it.f] || FONT.hand};font-size:calc(var(--u)*${it.s});color:${E(it.c || INKS[0])};text-align:${it.st === 'label' || it.st === 'bubble' ? 'center' : 'left'}">${E(it.v)}</div>`;
@@ -229,55 +238,52 @@ textarea.dk-in{min-height:84px;resize:vertical;line-height:1.5}
   }
   const navHTML = () => { const L = sorted(), p = page(), i = p ? L.findIndex(e => e.id === p.id) : -1;
     const lab = p ? (() => { const { m, d, w } = pd(p.date); return `${m}월 ${d}일 (${KD[w]})`; })() : '—';
-    return `<div class="dk-nav"><button data-go="-1" ${S.edit || i <= 0 ? 'disabled' : ''} aria-label="이전 장">‹</button><b>${lab}</b><button data-go="1" ${S.edit || i < 0 || i >= L.length - 1 ? 'disabled' : ''} aria-label="다음 장">›</button></div>`; };
+    return `<div class="dk-gp"><button data-go="-1" ${S.edit || i <= 0 ? 'disabled' : ''} aria-label="이전 장">‹</button><b>${lab}</b><button data-go="1" ${S.edit || i < 0 || i >= L.length - 1 ? 'disabled' : ''} aria-label="다음 장">›</button></div>`; };
+  const HEAD = `<div class="dk-chiprow"><span>DIARY · Scrapbook</span><b>OTR</b></div><div class="dk-etitle">나의 <em>다꾸</em> 다이어리</div><div class="dk-ruler"></div>`;
   function draw() {
     if (!B) return;
-    const side = `<div class="dk-side">${S.edit ? `<div class="dk-tabs">${[['page', '페이지'], ['photo', '사진'], ['emo', '스티커'], ['tape', '테이프'], ['text', '글씨']].map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}<div class="dk-pane"></div>
-      ${S.edit ? `<div class="dk-foot"><em>${S.dirty ? '저장 안 됨' : ''}</em><button class="dk-big line" data-act="cancel" style="flex:0 0 86px">나가기</button><button class="dk-big" data-act="save" ${S.busy ? 'disabled' : ''}>${S.busy ? '저장하는 중…' : '저장하기'}</button></div>` : ''}</div>`;
-    B.innerHTML = `<div class="dk"><div class="dk-view"><div class="dk-top">${navHTML()}${IS_OWNER ? `<div class="dk-seg"><button data-mode="view" class="${S.edit ? '' : 'on'}">보기</button><button data-mode="edit" class="${S.edit ? 'on' : ''}">꾸미기</button></div>` : ''}</div>
-      <div class="dk-stage"></div>
-      <div class="dk-acts">${S.edit ? `<button class="mint" data-act="addphoto">＋ 사진</button><button data-tab="emo">＋ 스티커</button><button data-tab="tape">＋ 테이프</button><button data-tab="text">＋ 글씨</button>` : (IS_OWNER ? `<button class="main" data-act="new">＋ 새 페이지</button>${page() ? '<button data-mode="edit">이 페이지 꾸미기</button>' : ''}` : '')}</div></div>${side}</div>`;
+    const tabs = S.edit ? `<div class="dk-tabs">${[['page', '페이지'], ['photo', '사진'], ['emo', '스티커'], ['tape', '테이프'], ['text', '글씨']].map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>` : '';
+    const side = `<aside class="dk-side"><div class="dk-pane"><div class="dk-phead">${HEAD}${tabs}</div><div class="dk-body"></div></div>
+      ${S.edit ? `<div class="dk-foot"><em>${S.dirty ? '● 저장 안 된 꾸미기가 있어요' : ''}</em><button class="dk-big line" data-act="cancel" style="flex:0 0 92px">나가기</button><button class="dk-big" data-act="save" style="flex:1" ${S.busy ? 'disabled' : ''}>${S.busy ? '저장하는 중…' : '저장하기'}</button></div>` : ''}</aside>`;
+    const acts = S.edit ? `<div class="dk-gp"><button class="mint" data-act="addphoto">＋ 사진</button><button data-tab="emo">스티커</button><button data-tab="tape">테이프</button><button data-tab="text">글씨</button></div>`
+      : (IS_OWNER ? `<div class="dk-gp"><button class="on" data-act="new">＋ 새 페이지</button>${page() ? '<button data-mode="edit">이 페이지 꾸미기</button>' : ''}</div>` : '');
+    B.innerHTML = `<div class="dk">${side}<div class="dk-view"><i class="dk-cross" style="left:12px;top:60px"></i><i class="dk-cross" style="right:12px;top:60px"></i><i class="dk-cross" style="left:12px;bottom:12px"></i><span class="dk-vtx">@offtherecord — DIARY EDITOR</span>
+      <div class="dk-top">${navHTML()}${IS_OWNER ? `<div class="dk-gp"><button data-mode="view" class="${S.edit ? '' : 'on'}">보기</button><button data-mode="edit" class="${S.edit ? 'on' : ''}">꾸미기</button></div>` : ''}</div>
+      <div class="dk-stage"></div><div class="dk-acts">${acts}</div></div></div>`;
     drawPage(); drawPane();
     if (ro) ro.disconnect(); ro = new ResizeObserver(fit); ro.observe(B.querySelector('.dk-stage'));
   }
+  const card = (title, html, cls) => `<section class="dk-pc${cls ? ' ' + cls : ''}"><div class="dk-pct">${title}</div>${html}</section>`;
+  const seg = (items, cur, key, extra) => `<div class="dk-seg${extra || ''}">${items.map(([k, l, st]) => `<button data-${key}="${E(k)}" class="${cur === k ? 'on' : ''}"${st ? ` style="${st}"` : ''}>${l}</button>`).join('')}</div>`;
   function drawPane() {
-    const pane = B && B.querySelector('.dk-pane'); if (!pane) return; const p = page();
+    const pane = B && B.querySelector('.dk-body'); if (!pane) return; const p = page();
     if (!S.edit) {
       const L = sorted().reverse();
-      pane.innerHTML = `<div class="dk-h3">일기장 · ${L.length}장</div>${L.length ? `<div class="dk-list">${L.map(e => { const { m, d, w } = pd(e.date); return `<button class="dk-li${e.id === (p || {}).id ? ' on' : ''}" data-open="${E(e.id)}"><b>${p2(m)}.${p2(d)}</b><span>${E(e.title || KD[w] + '요일의 일기')}</span><small>${e.weather || ''} 📷${(e.items || []).filter(x => x.t === 'photo').length}</small></button>`; }).join('')}</div>` : `<p class="dk-tip">${S.loaded ? '아직 쓴 일기가 없어요.' : '불러오는 중…'}</p>`}
-      ${IS_OWNER ? '<p class="dk-tip">페이지를 고르고 「꾸미기」를 누르면 사진·스티커·테이프·글씨를 붙일 수 있어요.</p>' : ''}`;
+      pane.innerHTML = `<div class="dk-cards">${card(`일기 목록 <span style="color:#8B919A;font-weight:700;font-size:11.5px">${L.length}장</span>`, L.length ? `<div class="dk-list">${L.map(e => { const { m, d, w } = pd(e.date); return `<button class="dk-li${e.id === (p || {}).id ? ' on' : ''}" data-open="${E(e.id)}"><b>${p2(m)}.${p2(d)}</b><span>${E(e.title || KD[w] + '요일의 일기')}</span><small>${e.weather ? e.weather + ' ' : ''}📷 ${(e.items || []).filter(x => x.t === 'photo').length}</small></button>`; }).join('')}</div>` : `<p class="dk-tip" style="margin:0">${S.loaded ? '아직 쓴 일기가 없어요.' : '불러오는 중…'}</p>`)}</div>
+      ${IS_OWNER ? '<p class="dk-tip">💬 페이지를 고르고 <b>꾸미기</b>를 누르면 사진·스티커·테이프·글씨를 붙일 수 있어요.</p>' : ''}`;
       return;
     }
     const it = S.sel && (p.items || []).find(x => x.id === S.sel);
-    let sel = '';
+    let out = '';
     if (it) {
       const name = { photo: '사진', emo: '스티커', tape: '테이프', text: '글씨' }[it.t];
       const size = it.t === 'emo' || it.t === 'text'
         ? `<div class="dk-row">크기<input type="range" min="${it.t === 'emo' ? 4 : 2.6}" max="${it.t === 'emo' ? 30 : 12}" step=".2" value="${it.s}" data-p="s"></div>${it.t === 'text' ? `<div class="dk-row">너비<input type="range" min="10" max="90" step="1" value="${it.w}" data-p="w"></div>` : ''}`
         : `<div class="dk-row">크기<input type="range" min="${it.t === 'tape' ? 8 : 18}" max="${it.t === 'tape' ? 80 : 90}" step="1" value="${it.w}" data-p="w"></div>`;
-      sel = `<div class="dk-sel"><b>선택한 ${name}</b>
-        ${it.t === 'photo' ? `<input class="dk-in" data-p="cap" maxlength="40" placeholder="사진 밑 한마디 (비우면 사진만)" value="${E(it.cap || '')}">` : ''}
-        ${it.t === 'text' ? `<textarea class="dk-in" data-p="v" maxlength="300">${E(it.v)}</textarea>` : ''}
+      out += card(`선택한 ${name}`, `${it.t === 'photo' ? `<input class="dk-in" data-p="cap" maxlength="40" placeholder="사진 밑 한마디 (비우면 사진만)" value="${E(it.cap || '')}">` : ''}${it.t === 'text' ? `<textarea class="dk-in" data-p="v" maxlength="300">${E(it.v)}</textarea>` : ''}
         ${size}<div class="dk-row">회전<input type="range" min="-45" max="45" step="1" value="${it.r || 0}" data-p="r"></div>
-        <div class="dk-chips" style="margin-top:10px"><button class="dk-mini" data-act="front">맨 앞으로</button><button class="dk-mini" data-act="back">맨 뒤로</button><button class="dk-mini" data-act="dup">복사</button><button class="dk-mini del" data-act="del">지우기</button></div></div>`;
+        <div class="dk-minis"><button class="dk-mini" data-act="front">맨 앞으로</button><button class="dk-mini" data-act="back">맨 뒤로</button><button class="dk-mini" data-act="dup">복사</button><button class="dk-mini del" data-act="del">지우기</button></div>`, 'mintc');
     }
-    let body = '';
-    if (S.tab === 'page') body = `<div class="dk-h3">날짜</div><input class="dk-in" type="date" data-pg="date" value="${E(p.date)}">
-      <div class="dk-h3">제목</div><input class="dk-in" data-pg="title" maxlength="24" placeholder="예: 바다 보고 온 날" value="${E(p.title || '')}">
-      <div class="dk-h3">오늘 날씨</div><div class="dk-chips dk-we2">${WEATHER.map(x => `<button data-wx="${x}" class="${p.weather === x ? 'on' : ''}">${x}</button>`).join('')}</div>
-      <div class="dk-h3">종이</div><div class="dk-chips">${PAPERS.map(([k, l]) => `<button class="dk-chip${(p.paper || 'grid') === k ? ' on' : ''}" data-paper="${k}">${l}</button>`).join('')}</div>
-      ${p.isNew ? '' : `<div class="dk-h3">이 페이지</div><button class="dk-big line" data-act="delpage" style="color:#D2546E">${S.delAsk ? '정말 지울까요? 한 번 더 누르기' : '이 페이지 지우기'}</button>`}`;
-    if (S.tab === 'photo') body = `<button class="dk-big mint" data-act="addphoto">＋ 사진 붙이기 (여러 장 가능)</button>
-      <p class="dk-tip">사진은 폴라로이드로 붙어요. 끌어서 옮기고, ↻ 동그라미를 끌면 돌리면서 크기를 바꿀 수 있어요. 사진을 고르면 밑에 한마디를 쓸 수 있어요.<br>Ctrl+V 로 붙여 넣기도 돼요.</p>`;
-    if (S.tab === 'emo') body = `<div class="dk-chips" style="margin-bottom:10px">${Object.keys(EMO).map(k => `<button class="dk-chip${S.cat === k ? ' on' : ''}" data-cat="${k}">${k}</button>`).join('')}</div>
-      <div class="dk-eg">${EMO[S.cat].split(' ').map(x => `<button data-emo="${x}">${x}</button>`).join('')}</div><p class="dk-tip">누르면 종이에 붙어요. 여러 번 눌러도 돼요.</p>`;
-    if (S.tab === 'tape') body = `<div class="dk-tg">${TAPES.map(([k, l, bg]) => `<button data-tape="${k}"><i style="background:${bg}"></i>${l}</button>`).join('')}</div><p class="dk-tip">누르면 마스킹테이프가 붙어요. 사진 모서리에 비스듬히 붙이면 예뻐요.</p>`;
-    if (S.tab === 'text') body = `<textarea class="dk-in" id="dkT" maxlength="300" placeholder="오늘 있었던 일, 하고 싶은 말…"></textarea>
-      <div class="dk-h3">모양</div><div class="dk-chips">${STYLES.map(([k, l]) => `<button class="dk-chip${S.tstyle === k ? ' on' : ''}" data-ts="${k}">${l}</button>`).join('')}</div>
-      <div class="dk-h3">글씨체</div><div class="dk-chips">${FONTS.map(([k, l, f]) => `<button class="dk-chip${S.font === k ? ' on' : ''}" data-font="${k}" style="font-family:${f};font-size:${k === 'gothic' ? 12.5 : 17}px">${l}</button>`).join('')}</div>
-      <div class="dk-h3">색</div><div class="dk-inks">${INKS.map(c => `<button data-ink="${c}" class="${S.ink === c ? 'on' : ''}" style="background:${c}" aria-label="글씨 색"></button>`).join('')}</div>
-      <button class="dk-big" data-act="addtext" style="margin-top:16px">＋ 종이에 붙이기</button>`;
-    pane.innerHTML = sel + body;
+    if (S.tab === 'page') out += card('날짜 · 제목', `<label class="dk-lab">날짜</label><input class="dk-in" type="date" data-pg="date" value="${E(p.date)}"><label class="dk-lab">제목 <span style="color:#8B919A;font-weight:600">(선택)</span></label><input class="dk-in" data-pg="title" maxlength="24" placeholder="예: 바다 보고 온 날" value="${E(p.title || '')}">`)
+      + card('오늘 날씨', seg(WEATHER.map(x => [x, x]), p.weather, 'wx', ' dk-we2'))
+      + card('종이', seg(PAPERS, p.paper || 'grid', 'paper'))
+      + (p.isNew ? '' : card('이 페이지', `<button class="dk-big line" data-act="delpage" style="color:#D2546E">${S.delAsk ? '정말 지울까요? 한 번 더 누르기' : '이 페이지 지우기'}</button>`));
+    if (S.tab === 'photo') out += card('사진 붙이기', `<button class="dk-big mint" data-act="addphoto">＋ 사진 고르기 (여러 장 가능)</button><p class="dk-tip">💬 폴라로이드로 붙어요 · 끌어서 옮기기 · <b>↻</b> 끌면 돌리기+크기 · Ctrl+V</p>`);
+    if (S.tab === 'emo') out += card('이모지 스티커', `${seg(Object.keys(EMO).map(k => [k, k]), S.cat, 'cat')}<div class="dk-eg">${EMO[S.cat].split(' ').map(x => `<button data-emo="${x}">${x}</button>`).join('')}</div><p class="dk-tip">💬 누르면 종이에 붙어요. 여러 번 눌러도 돼요.</p>`);
+    if (S.tab === 'tape') out += card('마스킹테이프', `<div class="dk-tg">${TAPES.map(([k, l, bg]) => `<button data-tape="${k}"><i style="background:${bg}"></i>${l}</button>`).join('')}</div><p class="dk-tip">💬 사진 모서리에 비스듬히 붙이면 예뻐요.</p>`);
+    if (S.tab === 'text') out += card('글씨 쓰기', `<textarea class="dk-in" id="dkT" maxlength="300" placeholder="오늘 있었던 일, 하고 싶은 말…"></textarea><button class="dk-big" data-act="addtext" style="margin-top:10px">＋ 종이에 붙이기</button>`)
+      + card('모양 · 글씨체 · 색', `<span class="dk-lab">모양</span>${seg(STYLES, S.tstyle, 'ts')}<span class="dk-lab" style="margin-top:12px">글씨체</span>${seg(FONTS.map(([k, l, f]) => [k, l, `font-family:${f};font-size:${k === 'gothic' ? 12 : 16}px`]), S.font, 'font')}<span class="dk-lab" style="margin-top:12px">색</span><div class="dk-inks">${INKS.map(c => `<button data-ink="${c}" class="${S.ink === c ? 'on' : ''}" style="background:${c}" aria-label="글씨 색"></button>`).join('')}</div>`);
+    pane.innerHTML = `<div class="dk-cards">${out}</div>`;
   }
 
   /* ---------- 꾸미기 동작 ---------- */
@@ -338,10 +344,10 @@ textarea.dk-in{min-height:84px;resize:vertical;line-height:1.5}
       drag = { k: 'rot', it, el: t, cx, cy, a0: Math.atan2(e.clientY - cy, e.clientX - cx), d0: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, r0: it.r || 0, w0: it.w, s0: it.s };
       try { h.setPointerCapture(e.pointerId); } catch (x) {} return; }
     if (el) { e.preventDefault(); const it = S.draft.items.find(x => x.id === el.dataset.id); if (!it) return;
-      if (S.sel !== it.id) { S.sel = it.id; it.z = maxZ() + 1; el.style.zIndex = it.z; B.querySelectorAll('.dk-it.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); drawPane(); }
+      if (S.sel !== it.id) { S.sel = it.id; it.z = maxZ() + 1; el.style.zIndex = it.z; B.querySelectorAll('.dk-it.dk-on').forEach(x => x.classList.remove('dk-on')); el.classList.add('dk-on'); drawPane(); }
       const pr = pg.getBoundingClientRect(); drag = { k: 'move', it, el, pr, sx: e.clientX, sy: e.clientY, x0: it.x, y0: it.y, moved: false };
       try { el.setPointerCapture(e.pointerId); } catch (x) {} drawHandles(); return; }
-    if (e.target.closest('.dk-page') && S.sel) { S.sel = null; B.querySelectorAll('.dk-it.sel').forEach(x => x.classList.remove('sel')); drawHandles(); drawPane(); }
+    if (e.target.closest('.dk-page') && S.sel) { S.sel = null; B.querySelectorAll('.dk-it.dk-on').forEach(x => x.classList.remove('dk-on')); drawHandles(); drawPane(); }
   }
   function onMove(e) { if (!drag) return; e.preventDefault(); const it = drag.it;
     if (drag.k === 'move') { const dx = (e.clientX - drag.sx) / drag.pr.width * 100, dy = (e.clientY - drag.sy) / drag.pr.height * 100; if (Math.abs(dx) + Math.abs(dy) > .3) drag.moved = true;
