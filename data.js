@@ -1,5 +1,5 @@
 /* =========================================================
-   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 9. 오전 2:55:59)
+   data.js — 홈페이지 내용 (✎ EDIT → 홈페이지에 저장 · 2026. 12. 13. 오전 12:05:27)
    - 홈페이지 주소 끝에 ?owner 를 붙여 들어가면 ✎ EDIT 로 바로 고칠 수 있어요.
    - 사진은 media/ 폴더에 있어요.
    ========================================================= */
@@ -12,7 +12,7 @@ const SITE = {
     "start": "P2U",
     "home": "UNRELEASED-01",
     "homeSub": "SEIRAN UNIV. BAND",
-    "image": "media/brand_image-mxeyi7xn.jpg"
+    "image": "media/brand_image-mxkjr0mf.jpg"
   },
 
   // (예전) 큰 제목
